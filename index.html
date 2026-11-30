@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>Ibrohim akademi — Zamonaviy ta'lim platformasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {950:'#06132b',900:'#0b1f3a',800:'#12345c',700:'#1b4b8f',600:'#2563eb',500:'#3b82f6',400:'#60a5fa',300:'#93c5fd'},
+            accent: '#38bdf8',
+            plum: '#7c3aed'
+          },
+          fontFamily: { sans: ['Manrope','Inter','Segoe UI','system-ui','sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============ IBROHIM AKADEMI — barcha uslublar shu faylda ============ */
+    :root{
+      --navy:#0b1f3a; --blue:#2563eb; --sky:#38bdf8; --violet:#7c3aed;
+      --muted:#64748b; --line:#e6edf6;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Manrope','Segoe UI',sans-serif;color:#1e293b;background:#f5f8fd;-webkit-font-smoothing:antialiased}
+    ::selection{background:#bfdbfe;color:#0b1f3a}
+    ::-webkit-scrollbar{width:9px;height:9px}
+    ::-webkit-scrollbar-track{background:#f1f5f9}
+    ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:20px}
+    ::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+
+    .card{background:#fff;border:1px solid var(--line);border-radius:1.35rem;box-shadow:0 14px 34px -18px rgba(15,31,58,.28)}
+    .card-hover{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+    .card-hover:hover{transform:translateY(-5px);box-shadow:0 26px 50px -20px rgba(15,31,58,.32);border-color:#bfdbfe}
+    .hero{background:linear-gradient(120deg,#08172f 0%,#123a75 52%,#5b21b6 100%);box-shadow:0 24px 50px -22px rgba(30,64,175,.65)}
+    .sidebar-bg{background:linear-gradient(175deg,#06132b 0%,#0b2447 55%,#122f5c 100%)}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:.8rem;font-weight:700;font-size:.84rem;line-height:1.1;border:0;cursor:pointer;transition:transform .18s,box-shadow .22s,background .22s,color .22s;white-space:nowrap}
+    .btn:active{transform:scale(.95)}
+    .btn-primary{background:linear-gradient(135deg,#1d4ed8,#6d28d9);color:#fff;box-shadow:0 10px 22px -10px rgba(79,70,229,.85)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(79,70,229,.95)}
+    .btn-blue{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;box-shadow:0 10px 22px -10px rgba(37,99,235,.8)}
+    .btn-blue:hover{transform:translateY(-2px)}
+    .btn-ghost{background:#eef3fb;color:#334155}
+    .btn-ghost:hover{background:#e0eafb;color:#1d4ed8}
+    .btn-danger{background:#fff1f2;color:#be123c}
+    .btn-danger:hover{background:#ffe4e6}
+    .btn-sm{padding:.45rem .75rem;font-size:.76rem;border-radius:.65rem}
+    .btn-icon{width:2.3rem;height:2.3rem;padding:0;border-radius:.7rem}
+
+    .input{width:100%;border:1px solid #dbe4f0;background:#f8fafc;border-radius:.8rem;padding:.72rem .9rem;font-size:.86rem;font-family:inherit;color:#1e293b;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+    .input:focus{border-color:#3b82f6;background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.13)}
+    .input::placeholder{color:#94a3b8}
+    label.lbl{display:block;font-size:.76rem;font-weight:700;color:#475569;margin-bottom:.4rem}
+
+    .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .7rem;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+    .chip-blue{background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe}
+    .chip-violet{background:#f5f3ff;color:#6d28d9;border:1px solid #ede9fe}
+    .chip-sky{background:#f0f9ff;color:#0369a1;border:1px solid #e0f2fe}
+    .chip-green{background:#ecfdf5;color:#047857;border:1px solid #d1fae5}
+    .chip-amber{background:#fffbeb;color:#b45309;border:1px solid #fef3c7}
+    .chip-rose{background:#fff1f2;color:#be123c;border:1px solid #ffe4e6}
+    .chip-slate{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+    .role-tab{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.65rem .5rem;border-radius:.9rem;font-size:.75rem;font-weight:800;color:#64748b;transition:all .2s;border:0;background:transparent;cursor:pointer}
+    .role-tab:hover{color:#1d4ed8}
+    .role-tab-active{background:#fff;color:#1d4ed8;box-shadow:0 6px 16px -8px rgba(15,31,58,.4)}
+
+    .th{text-align:left;font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;font-weight:800;color:#94a3b8;padding:.85rem 1rem;background:#f8fafc;white-space:nowrap}
+    .td{padding:.85rem 1rem;border-top:1px solid #eef2f7;font-size:.82rem;vertical-align:middle}
+    tbody tr{transition:background .2s}
+    tbody tr:hover{background:#f8fbff}
+
+    .nav-item{display:flex;align-items:center;gap:.7rem;width:100%;padding:.7rem .85rem;border-radius:.85rem;color:#b9c9e4;font-weight:600;font-size:.85rem;transition:all .2s;cursor:pointer;background:transparent;border:0;text-align:left}
+    .nav-item:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(4px)}
+    .nav-active{background:linear-gradient(90deg,rgba(56,189,248,.22),rgba(124,58,237,.18));color:#fff!important;box-shadow:inset 3px 0 0 #38bdf8}
+    .nav-active svg{color:#7dd3fc}
+
+    .avatar{display:grid;place-items:center;border-radius:1rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 8px 18px -8px rgba(79,70,229,.8);flex-shrink:0}
+
+    @keyframes shake{0%,100%{transform:translateX(0)}15%,55%{transform:translateX(-9px)}35%,75%{transform:translateX(9px)}}
+    .shake{animation:shake .48s ease}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+    .float{animation:float 7s ease-in-out infinite}
+    @keyframes float2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(12px) rotate(8deg)}}
+    .float2{animation:float2 9s ease-in-out infinite}
+    @keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .page-enter{animation:pageIn .42s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+    .stagger{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both}
+    .stagger:nth-child(1){animation-delay:.03s}.stagger:nth-child(2){animation-delay:.07s}.stagger:nth-child(3){animation-delay:.11s}
+    .stagger:nth-child(4){animation-delay:.15s}.stagger:nth-child(5){animation-delay:.19s}.stagger:nth-child(6){animation-delay:.23s}
+    @keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+    .animate-modal{animation:modalIn .3s cubic-bezier(.2,.9,.25,1) both}
+    @keyframes toastIn{from{opacity:0;transform:translateX(50px) scale(.94)}to{opacity:1;transform:none}}
+    .toast{display:flex;align-items:flex-start;gap:.7rem;min-width:270px;max-width:370px;padding:.9rem 1rem;border-radius:1rem;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(15,31,58,.4);animation:toastIn .35s cubic-bezier(.2,.9,.25,1) both}
+    .toast-success{border-left:4px solid #10b981}.toast-error{border-left:4px solid #f43f5e}.toast-info{border-left:4px solid #3b82f6}
+    .toast-icon{width:1.9rem;height:1.9rem;border-radius:.6rem;display:grid;place-items:center;flex-shrink:0}
+    .toast-success .toast-icon{background:#ecfdf5;color:#059669}.toast-error .toast-icon{background:#fff1f2;color:#e11d48}.toast-info .toast-icon{background:#eff6ff;color:#2563eb}
+    @keyframes spinOrbit{to{transform:rotate(360deg)}}
+    .orbit{animation:spinOrbit 1s linear infinite}
+    @keyframes barGrow{from{width:0}to{width:var(--w)}}
+    .bar-grow{width:var(--w);animation:barGrow .9s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.5)}70%{box-shadow:0 0 0 9px rgba(56,189,248,0)}}
+    .pulse-dot{animation:pulseDot 2s infinite}
+    @keyframes gridMove{from{background-position:0 0}to{background-position:40px 40px}}
+    .grid-bg{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px;animation:gridMove 12s linear infinite}
+    .grade-5{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+    .grade-4{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+    .grade-3{background:#fffbeb;color:#b45309;border-color:#fde68a}
+    .grade-2{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+    .grad-btn{width:3rem;height:3rem;border-radius:.9rem;font-weight:800;font-size:1.1rem;border:2px solid transparent;transition:all .2s;cursor:pointer}
+    .grad-btn:hover{transform:translateY(-3px) scale(1.05)}
+    .grad-btn.active{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 20px -8px currentColor;border-color:currentColor}
+    @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+    /* ============================================================
+       COSMIC DARK THEME — yulduzlar, qora fond, soya va hover rang
+       ============================================================ */
+    html{background:#000000}
+    body{background:#000000!important;color:#e2e8f0!important}
+    #starfield{
+      position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+      background:radial-gradient(circle at 18% 8%,rgba(30,64,175,.12),transparent 42%),
+                 radial-gradient(circle at 86% 78%,rgba(109,40,217,.1),transparent 44%),
+                 linear-gradient(165deg,#000000 0%,#02050d 52%,#000000 100%);
+    }
+    .star{position:absolute;top:-8%;border-radius:50%;background:#fff;box-shadow:0 0 7px 1px rgba(147,197,253,.85);animation:starFly var(--dur) linear infinite;animation-delay:var(--delay)}
+    .star:nth-child(3n){background:#7dd3fc;box-shadow:0 0 8px 1px rgba(56,189,248,.9)}
+    .star:nth-child(5n){background:#c4b5fd;box-shadow:0 0 8px 1px rgba(167,139,250,.9)}
+    @keyframes starFly{
+      0%{transform:translate3d(0,125vh,0) rotate(0deg);opacity:0}
+      12%{opacity:.9} 88%{opacity:.75}
+      100%{transform:translate3d(55px,-18vh,0) rotate(180deg);opacity:0}
+    }
+    .shooting-star{position:absolute;height:2px;width:170px;border-radius:99px;background:linear-gradient(90deg,transparent,#7dd3fc,#fff);filter:drop-shadow(0 0 7px #7dd3fc);opacity:0;animation:shoot 16s linear infinite}
+    @keyframes shoot{
+      0%,68%{opacity:0;transform:translate3d(-15%,-10%,0) rotate(-32deg) scaleX(.25)}
+      71%{opacity:1} 82%{opacity:0;transform:translate3d(115%,65%,0) rotate(-32deg) scaleX(1)}
+      100%{opacity:0}
+    }
+    #loginBg{background:linear-gradient(135deg,rgba(0,0,0,.85),rgba(3,10,24,.72),rgba(24,10,50,.8))!important}
+    .login-star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px rgba(147,197,253,.9);animation:loginTwinkle var(--lt) ease-in-out infinite alternate;animation-delay:var(--ld)}
+    .login-star:nth-child(4n){background:#7dd3fc;box-shadow:0 0 10px 2px rgba(56,189,248,.95)}
+    .login-star:nth-child(7n){background:#c4b5fd;box-shadow:0 0 10px 2px rgba(167,139,250,.95)}
+    @keyframes loginTwinkle{
+      0%{opacity:.12;transform:translate3d(0,10px,0) scale(.8)}
+      100%{opacity:1;transform:translate3d(6px,-14px,0) scale(1.25)}
+    }
+    .moon-halo{filter:drop-shadow(0 0 34px rgba(255,255,255,.25)) drop-shadow(0 0 75px rgba(148,163,184,.14));animation:moonFloat 9s ease-in-out infinite}
+    @keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+    body .role-tab-active{background:rgba(8,47,73,.75)!important;color:#e0f2fe!important;box-shadow:inset 0 0 0 1px rgba(56,189,248,.4),0 8px 20px -10px rgba(0,0,0,.95)!important}
+    body [class*="bg-blue-100"],body [class*="bg-violet-100"],body [class*="bg-indigo-100"]{background-color:rgba(56,189,248,.07)!important}
+    #card-login{animation:loginCardIn .75s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes loginCardIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+    #card-login::after{content:'';position:absolute;inset:0;border-radius:1.35rem;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(56,189,248,.12)}
+
+    /* barcha yuzalar qoraroq, lekin tiniq */
+    body .card{
+      background:linear-gradient(160deg,rgba(10,20,40,.95),rgba(5,11,24,.97))!important;
+      border-color:rgba(148,163,184,.16)!important;color:#e2e8f0!important;
+      box-shadow:0 20px 46px -20px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.05)!important;
+      backdrop-filter:blur(14px);
+    }
+    body .hero{
+      background:linear-gradient(120deg,#040b1c 0%,#0d2b5c 52%,#44178c 100%)!important;
+      box-shadow:0 26px 56px -22px rgba(0,0,0,.9),0 0 40px -24px rgba(56,189,248,.55)!important;
+    }
+    body header{background:rgba(2,7,18,.94)!important;border-color:rgba(148,163,184,.14)!important;backdrop-filter:blur(16px)}
+    body footer{color:#8192ae!important}
+
+    /* matn ranglari qorong'u fonda o'qiladigan */
+    body .text-slate-900,body .text-slate-800,body .text-slate-700,body .text-slate-600{color:#e8eef9!important}
+    body .text-slate-500,body .text-slate-400{color:#9fb0cc!important}
+    body .text-slate-300{color:#cbd5e1!important}
+    body .text-blue-600,body .text-blue-700,body .text-sky-600{color:#7dd3fc!important}
+    body .text-violet-600{color:#c4b5fd!important}
+    body .text-emerald-600,body .text-emerald-700{color:#6ee7b7!important}
+    body .text-amber-600,body .text-amber-700,body .text-amber-800,body .text-amber-900{color:#fcd34d!important}
+    body .text-rose-600,body .text-rose-700{color:#fda4af!important}
+    body label.lbl{color:#b8c7e0!important}
+
+    /* sirtqi panellar va kichik bloklar */
+    body [class*="bg-slate-50"],body [class*="bg-slate-100"],body [class*="bg-slate-200"]{background-color:rgba(30,41,59,.55)!important}
+    body [class*="bg-white/"]{background-color:rgba(148,163,184,.09)!important}
+    body [class*="bg-blue-50"],body [class*="bg-sky-50"],body [class*="bg-amber-50"],body [class*="bg-emerald-50"],body [class*="bg-rose-50"],body [class*="bg-violet-50"]{background-color:rgba(30,41,59,.52)!important}
+    body .th{background:rgba(148,163,184,.07)!important;color:#93a4c0!important}
+    body .td{border-color:rgba(148,163,184,.12)!important}
+    body tbody tr:hover{background:rgba(56,189,248,.055)!important}
+    body .border-slate-100,body .border-slate-200{border-color:rgba(148,163,184,.13)!important}
+
+    /* chip, input, tugma — hammasida soya */
+    body .chip{box-shadow:0 6px 16px -10px rgba(0,0,0,.9)}
+    body .chip-blue{background:rgba(30,64,175,.34)!important;border-color:rgba(96,165,250,.35)!important;color:#93c5fd!important}
+    body .chip-violet{background:rgba(76,29,149,.34)!important;border-color:rgba(167,139,250,.35)!important;color:#c4b5fd!important}
+    body .chip-sky{background:rgba(3,105,161,.3)!important;border-color:rgba(56,189,248,.32)!important;color:#7dd3fc!important}
+    body .chip-green{background:rgba(4,120,87,.28)!important;border-color:rgba(52,211,153,.32)!important;color:#6ee7b7!important}
+    body .chip-amber{background:rgba(180,83,9,.26)!important;border-color:rgba(251,191,36,.32)!important;color:#fcd34d!important}
+    body .chip-rose{background:rgba(190,18,60,.26)!important;border-color:rgba(251,113,133,.32)!important;color:#fda4af!important}
+    body .chip-slate{background:rgba(71,85,105,.35)!important;border-color:rgba(148,163,184,.24)!important;color:#b8c7e0!important}
+    body .grade-5{color:#6ee7b7!important;background:rgba(4,120,87,.28)!important;border-color:rgba(52,211,153,.32)!important}
+    body .grade-4{color:#93c5fd!important;background:rgba(30,64,175,.32)!important;border-color:rgba(96,165,250,.32)!important}
+    body .grade-3{color:#fcd34d!important;background:rgba(180,83,9,.26)!important;border-color:rgba(251,191,36,.32)!important}
+    body .grade-2{color:#fda4af!important;background:rgba(190,18,60,.26)!important;border-color:rgba(251,113,133,.32)!important}
+    body .input{
+      background:rgba(4,9,20,.86)!important;border-color:rgba(148,163,184,.22)!important;color:#e8eef9!important;
+      box-shadow:0 8px 20px -12px rgba(0,0,0,.95);
+    }
+    body .input::placeholder{color:#7f8fab}
+    body .input:focus{border-color:#38bdf8!important;background:rgba(7,14,29,.94)!important;box-shadow:0 0 0 4px rgba(56,189,248,.15),0 10px 24px -12px rgba(0,0,0,.95)!important}
+    select.input option{background:#0d1930;color:#e8eef9}
+    body .btn,body .role-tab,body .avatar,body .toast{box-shadow:0 8px 20px -12px rgba(0,0,0,.95)}
+    body .btn-ghost{background:rgba(148,163,184,.11)!important;color:#cbd5e1!important}
+    body .btn-danger{background:rgba(244,63,94,.13)!important;color:#fda4af!important}
+
+    /* mishka (hover) kelganda rang o'zgaradi */
+    body .card-hover:hover{
+      background:linear-gradient(160deg,rgba(18,36,68,.97),rgba(8,17,35,.98))!important;
+      border-color:rgba(56,189,248,.6)!important;
+      box-shadow:0 0 0 1px rgba(56,189,248,.18),0 32px 66px -24px rgba(56,189,248,.42)!important;
+    }
+    body button:hover{filter:brightness(1.14)}
+    body .input:hover,body select:hover,body textarea:hover{border-color:rgba(96,165,250,.55)!important}
+    body .nav-item:hover{background:rgba(56,189,248,.13)!important;color:#fff!important}
+    body .btn-primary:hover{box-shadow:0 18px 38px -12px rgba(124,58,237,.8)!important}
+    body .btn-blue:hover{box-shadow:0 18px 38px -12px rgba(14,165,233,.75)!important}
+    body .chip:hover{filter:brightness(1.18);transform:translateY(-1px)}
+    body tbody tr:hover .chip{filter:brightness(1.12)}
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- ===== Animated cosmic starfield ===== -->
+  <div id="starfield" aria-hidden="true"></div>
+
+  <!-- ================= LOGIN ================= -->
+  <div id="loginView" class="relative min-h-screen overflow-hidden bg-[#f5f8fd]">
+    <div id="loginBg" class="absolute inset-0 bg-gradient-to-br from-[#06132b] via-[#0b2a54] to-[#3b1d77]"></div>
+    <div id="loginStars" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+    <!-- Oy -->
+    <div class="moon-halo pointer-events-none absolute right-[7%] top-[11%] hidden md:block" aria-hidden="true">
+      <svg width="180" height="180" viewBox="0 0 200 200">
+        <defs>
+          <radialGradient id="moonGrad" cx="35%" cy="30%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="82" fill="url(#moonGrad)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <circle cx="68" cy="74" r="12" fill="#94a3b8" opacity=".35"/>
+        <circle cx="128" cy="92" r="17" fill="#94a3b8" opacity=".28"/>
+        <circle cx="84" cy="130" r="9" fill="#94a3b8" opacity=".3"/>
+        <circle cx="112" cy="52" r="6" fill="#94a3b8" opacity=".22"/>
+      </svg>
+    </div>
+    <div class="grid-bg absolute inset-0 opacity-30"></div>
+    <div class="pointer-events-none absolute -left-20 top-1/4 hidden md:block w-72 h-72 rounded-full border border-sky-300/15 rotate-12 float2"></div>
+    <div class="pointer-events-none absolute left-16 top-[42%] hidden md:block w-44 h-44 rounded-full border border-violet-300/15 float"></div>
+    <div class="float absolute -top-32 -left-24 w-[430px] h-[430px] rounded-full bg-sky-500/20 blur-3xl"></div>
+    <div class="float2 absolute bottom-[-180px] right-[-100px] w-[520px] h-[520px] rounded-full bg-violet-600/25 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 py-10 md:py-14">
+      <header class="flex items-center justify-between text-white">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-violet-600 grid place-items-center shadow-xl shadow-violet-900/40">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div><div class="font-extrabold tracking-tight text-lg leading-tight">Ibrohim <span class="text-sky-300">akademi</span></div><div class="text-[10px] tracking-[.25em] text-blue-200 uppercase">Ta'lim boshqaruv platformasi</div></div>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-[11px] text-blue-100 bg-white/10 border border-white/15 rounded-full px-4 py-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> Tizim faol
+        </div>
+      </header>
+
+      <div class="text-center mt-12 md:mt-16 mb-10">
+        <span class="chip chip-sky !bg-white/10 !border-white/20 !text-sky-200 mb-4">Zamonaviy · Intellektual · Natijador</span>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-white leading-tight">Bilimlar <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-violet-300">fazosiga</span> xush kelibsiz</h1>
+        <p class="text-slate-300 mt-4 max-w-2xl mx-auto text-sm md:text-base">O'quvchilar, o'qituvchilar va administratorlar uchun yagona, aqlli va to'liq avtomatlashtirilgan ta'lim muhiti.</p>
+      </div>
+
+      <div class="mx-auto max-w-xl">
+        <div id="card-login" class="card card-hover p-6 md:p-8 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-blue-100/60 rounded-full blur-3xl"></div>
+          <div class="relative">
+            <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-100 mb-7">
+              <button type="button" class="role-tab role-tab-active" data-action="login-role" data-role="student" data-tab="student"></button>
+              <button type="button" class="role-tab" data-action="login-role" data-role="teacher" data-tab="teacher"></button>
+              <button type="button" class="role-tab" data-action="login-role" data-role="admin" data-tab="admin"></button>
+            </div>
+            <div class="flex items-center gap-4 mb-6">
+              <div id="loginIcon" class="w-14 h-14 rounded-2xl text-white grid place-items-center shadow-lg shrink-0"></div>
+              <div><h2 id="loginTitle" class="text-xl font-extrabold text-slate-800">O'quvchi kirishi</h2><p id="loginDesc" class="text-xs text-slate-500 mt-1">Darslar, baholar va davomatingizni kuzatib boring.</p></div>
+            </div>
+            <div class="space-y-4">
+              <div><label class="lbl" id="loginIdLabel">O'quvchi ID</label><input id="login-id" class="input" placeholder="S001" autocomplete="off"></div>
+              <div><label class="lbl">Parol</label><div class="relative"><input id="login-pw" type="password" class="input pr-11" placeholder="••••••••"><button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 grid place-items-center text-slate-400 hover:text-blue-600" data-action="toggle-pw" data-target="login-pw" id="eye-login"></button></div></div>
+            </div>
+            <button class="btn btn-primary w-full mt-6 py-3.5" data-action="login">Kabinetga kirish <span>→</span></button>
+            <div class="mt-5 p-3 rounded-xl bg-slate-50 text-[11px] text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <b class="text-slate-700">Demo ma'lumotlar:</b>
+              <span>O'quvchi <b class="text-blue-600">S001 / student123</b></span>
+              <span>· O'qituvchi <b class="text-violet-600">T001 / teacher123</b></span>
+              <span>· Admin <b class="text-slate-700">admin / admin123</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-[11px] text-blue-200/70 mt-10">© 2026 Ibrohim akademi · Ma'lumotlar LocalStorage'da xavfsiz saqlanadi</p>
+    </div>
+  </div>
+
+  <!-- ================= APP ================= -->
+  <div id="appView" class="hidden min-h-screen">
+    <div id="sbOverlay" class="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-40 hidden lg:hidden" data-action="close-sidebar"></div>
+    <aside id="sidebar" class="sidebar-bg fixed inset-y-0 left-0 z-50 w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col text-white">
+      <div class="px-5 py-6 flex items-center gap-3 border-b border-white/10">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 grid place-items-center shadow-lg" id="sideLogo"></div>
+        <div><div class="font-extrabold text-sm leading-tight">Ibrohim <span class="text-sky-300">akademi</span></div><div class="text-[9px] tracking-[.2em] text-blue-200 uppercase">Ta'lim platformasi</div></div>
+        <button class="ml-auto lg:hidden w-8 h-8 rounded-lg bg-white/10 grid place-items-center" data-action="close-sidebar" id="x-sidebar"></button>
+      </div>
+      <div class="px-5 pt-6 pb-2 text-[10px] font-extrabold tracking-[.18em] text-blue-300/70 uppercase">Menyu</div>
+      <nav id="sideNav" class="px-3 flex-1 overflow-y-auto space-y-1 pb-4"></nav>
+      <div class="p-4 border-t border-white/10">
+        <div class="flex items-center gap-3 bg-white/5 rounded-2xl p-3 mb-3">
+          <div id="sideAvatar" class="avatar w-10 h-10 !text-xs"></div>
+          <div class="min-w-0 flex-1"><div id="sideName" class="font-bold text-xs truncate"></div><div id="sideId" class="text-[10px] text-blue-200 truncate"></div></div>
+        </div>
+        <button class="nav-item !text-rose-200 hover:!bg-rose-500/20" data-action="logout"><span id="icoLogout"></span> Chiqish</button>
+      </div>
+    </aside>
+
+    <div class="lg:pl-72 min-h-screen">
+      <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/80">
+        <div class="px-4 md:px-7 h-[70px] flex items-center gap-4">
+          <button class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 grid place-items-center text-slate-600 shrink-0" data-action="open-sidebar" id="icoMenu"></button>
+          <div class="min-w-0 flex-1">
+            <h1 id="pageTitle" class="font-extrabold text-base md:text-lg text-slate-800 truncate leading-tight"></h1>
+            <p id="pageSub" class="text-[11px] text-slate-400 truncate"></p>
+          </div>
+          <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-full px-3 py-2" id="dateChip"></div>
+          <button class="relative w-10 h-10 rounded-xl bg-slate-100 grid place-items-center text-slate-500 hover:bg-blue-50 hover:text-blue-600 transition" data-action="nav" data-page="info" title="Ma'lumotlar" id="icoBell"></button>
+          <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div id="topAvatar" class="avatar w-9 h-9 !text-[11px]"></div>
+            <div class="hidden sm:block leading-tight"><div id="topName" class="text-xs font-extrabold"></div><div id="topRole" class="text-[10px] text-slate-400"></div></div>
+          </div>
+        </div>
+      </header>
+      <main id="mainContent" class="px-4 md:px-7 py-6 md:py-8 max-w-[1500px] mx-auto"></main>
+      <footer class="px-7 pb-8 text-center text-[11px] text-slate-400">Ibrohim akademi · Barcha huquqlar himoyalangan</footer>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="fixed top-20 right-4 md:right-6 z-[100] flex flex-col gap-3"></div>
+  <div id="loading" class="hidden fixed inset-0 z-[120] bg-[#06132b]/85 backdrop-blur-md grid place-items-center">
+    <div class="text-center text-white">
+      <div class="relative w-20 h-20 mx-auto mb-5">
+        <div class="absolute inset-0 rounded-full border-4 border-white/10"></div>
+        <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-sky-400 border-r-violet-500 orbit"></div>
+        <div class="absolute inset-0 grid place-items-center text-sky-300" id="loadIcon"></div>
+      </div>
+      <div class="font-extrabold text-lg" id="loadingText">Yuklanmoqda...</div>
+      <div class="text-xs text-blue-200 mt-1">Ibrohim akademi</div>
+    </div>
+  </div>
+
+  <script>
+  /* ============================================================
+     1. KONSTANTALAR VA YORDAMCHI FUNKSIYALAR
+     ============================================================ */
+  const STORAGE_KEY = 'ibrohim_akademi_db_v4';
+  const $  = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const today = () => dateKey(new Date());
+  const fmt = k => k ? new Date(k+'T00:00:00').toLocaleDateString('uz-UZ',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+  const money = n => new Intl.NumberFormat('uz-UZ').format(Number(n)||0) + ' so‘m';
+  const uid = p => p + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase();
+  const initials = n => String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+  const selected = (a,b) => a===b ? 'selected' : '';
+  const avgOf = arr => arr.length ? Math.round(arr.reduce((s,g)=>s+Number(g.value||0),0)/arr.length*10)/10 : 0;
+  const SUBJECTS = ['Matematika','Fizika','Ingliz tili','Ona tili','Tarix','Biologiya','Kimyo','Geografiya'];
+  const ATT = {
+    present:{label:'Keldi',     cls:'chip-green', dot:'bg-emerald-500', icon:'check'},
+    absent: {label:'Kelmadi',   cls:'chip-rose',  dot:'bg-rose-500',    icon:'x'},
+    late:   {label:'Kechikdi',  cls:'chip-amber', dot:'bg-amber-500',   icon:'clock'}
+  };
+  const ROLE_LABEL = {student:'O‘quvchi', teacher:'O‘qituvchi', admin:'Administrator'};
+
+  const ICONS = {
+    home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    chart:'<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>',
+    calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    wallet:'<path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    edit:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
+    logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+    menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
+    search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    check:'<polyline points="20 6 9 17 4 12"/>',
+    x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    graduation:'<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+    eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+    file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    trend:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+    award:'<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+    message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    refresh:'<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+    filter:'<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
+  };
+  function svg(name, size=20, cls=''){
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${cls}">${ICONS[name]||''}</svg>`;
+  }
+
+  const MENUS = {
+    student:[
+      {id:'home',label:'Bosh sahifa',icon:'home'},
+      {id:'lessons',label:'Mening darslarim',icon:'book'},
+      {id:'grades',label:'Mening baholarim',icon:'star'},
+      {id:'attendance',label:'Davomat',icon:'calendar'},
+      {id:'info',label:'Ma’lumotlar',icon:'info'}
+    ],
+    teacher:[
+      {id:'home',label:'Bosh sahifa',icon:'home'},
+      {id:'students',label:'O‘quvchilar ro‘yxati',icon:'users'},
+      {id:'attendance',label:'Davomat',icon:'calendar'},
+      {id:'grades',label:'Baholash',icon:'star'},
+      {id:'lessons',label:'Darslar',icon:'book'},
+      {id:'info',label:'Ma’lumotlar',icon:'info'}
+    ],
+    admin:[
+      {id:'home',label:'Boshqaruv paneli',icon:'chart'},
+      {id:'students',label:'O‘quvchilar',icon:'users'},
+      {id:'teachers',label:'O‘qituvchilar',icon:'briefcase'},
+      {id:'groups',label:'Guruhlar',icon:'layers'},
+      {id:'attendance',label:'Davomat',icon:'calendar'},
+      {id:'salary',label:'Oylik maoshlari',icon:'wallet'},
+      {id:'info',label:'Qo‘shimcha ma’lumotlar',icon:'settings'}
+    ]
+  };
+  const TITLES = {
+    student:{home:'Bosh sahifa',lessons:'Mening darslarim',grades:'Mening baholarim',attendance:'Davomatim',info:'Ma’lumotlar'},
+    teacher:{home:'Bosh sahifa',students:'O‘quvchilar ro‘yxati',attendance:'Davomat belgilash',grades:'Baholash',lessons:'Darslarim',info:'Ma’lumotlar'},
+    admin:{home:'Boshqaruv paneli',students:'O‘quvchilarni boshqarish',teachers:'O‘qituvchilarni boshqarish',groups:'Guruhlarni boshqarish',attendance:'Davomat hisoboti',salary:'Oylik maoshlari',info:'Qo‘shimcha ma’lumotlar'}
+  };
+  const SUBTITLES = {
+    student:'Shaxsiy kabinetingiz · faqat sizga tegishli ma’lumotlar',
+    teacher:'O‘qituvchi kabineti · sizga biriktirilgan o‘quvchilar',
+    admin:'Platformani to‘liq boshqarish va nazorat qilish'
+  };
+
+  /* ============================================================
+     2. MA'LUMOTLAR BAZASI (LocalStorage)
+     ============================================================ */
+  function seedDB(){
+    const db = {
+      admin:{id:'admin',password:'admin123',firstName:'Administrator',lastName:'Tizim'},
+      teachers:[
+        {id:'T001',password:'teacher123',firstName:'Sardor',lastName:'Karimov',salary:5500000,phone:'+998 90 123 45 67'},
+        {id:'T002',password:'teacher456',firstName:'Dilnoza',lastName:'Rahimova',salary:4800000,phone:'+998 91 234 56 78'},
+        {id:'T003',password:'teacher789',firstName:'Bobur',lastName:'Abdullayev',salary:5200000,phone:'+998 92 345 67 89'}
+      ],
+      students:[
+        ['Aziz','Olimov'],['Malika','Yusupova'],['Jasur','Tursunov'],['Nodira','Aliyeva'],['Bekzod','Ergashev'],
+        ['Sevara','Qodirova'],['Diyor','Nazarov'],['Feruza','Xolmatova'],['Otabek','Sodiqov'],['Gulnora','Ismoilova'],
+        ['Rustam','Valiyev'],['Shahnoza','Toshmatova'],['Kamol','Rajabov'],['Laylo','Mirzayeva'],['Akmal','Jo‘rayev']
+      ].map((n,i)=>({
+        id:'S'+String(i+1).padStart(3,'0'), password:'student123', firstName:n[0], lastName:n[1],
+        groupId:'G'+String(Math.floor(i/5)+1).padStart(3,'0'),
+        teacherId:'T'+String(Math.floor(i/5)+1).padStart(3,'0'),
+        phone:'+998 9'+String(1+i%8)+' '+String(100+i*11).slice(0,3)+' '+String(20+i).slice(0,2)+' '+String(30+i).slice(0,2)
+      })),
+      lessons:[
+        {id:'L001',teacherId:'T001',subject:'Matematika',title:'Kvadrat tenglamalar',description:'Kvadrat tenglamalarning umumiy ko‘rinishi, diskriminant va ildizlar formulasi.',materials:'Darslik bob 4.2 · Video dars · Misollar to‘plami',assignment:'1–15-misollarni yeching va yozma topshiring.',date:'2026-11-18'},
+        {id:'L002',teacherId:'T001',subject:'Fizika',title:'Nyuton qonunlari',description:'Harakat qonunlari, kuch va massa o‘rtasidagi bog‘liqlik, amaliy masalalar.',materials:'Slaydlar · Laboratoriya ishi yo‘riqnomasi',assignment:'Nyutonning 3-qonuniga 4 ta misol yozing.',date:'2026-11-20'},
+        {id:'L003',teacherId:'T001',subject:'Ingliz tili',title:'Present Perfect',description:'Zamon turlari va Present Perfect qo‘llanish qoidalari.',materials:'Grammatika jadvali · Audio material',assignment:'10 ta gap yozing va tarjima qiling.',date:'2026-11-23'},
+        {id:'L004',teacherId:'T002',subject:'Biologiya',title:'Hujayra tuzilishi',description:'O‘simlik va hayvon hujayralari tuzilishi va funksiyalari.',materials:'Rasmli atlas · Videorolik',assignment:'Hujayra organoidlarini chizib tavsiflang.',date:'2026-11-19'},
+        {id:'L005',teacherId:'T002',subject:'Tarix',title:'O‘zbekiston tarixi',description:'Mustaqillik davri va iqtisodiy islohotlar.',materials:'Darslik · Ma’ruza matni',assignment:'Qisqa referat yozing.',date:'2026-11-22'},
+        {id:'L006',teacherId:'T003',subject:'Kimyo',title:'Kimyoviy bog‘lanishlar',description:'Ion va kovalent bog‘lanishlar, moddalar tuzilishi.',materials:'Jadval · Video dars',assignment:'Bog‘lanish turlarini misollar bilan tushuntiring.',date:'2026-11-21'},
+        {id:'L007',teacherId:'T003',subject:'Geografiya',title:'O‘zbekiston iqlimi',description:'Iqlim zonalari, harorat va yog‘ingarchilik taqsimoti.',materials:'Xarita · Slaydlar',assignment:'Iqlim xaritasini chizing.',date:'2026-11-24'}
+      ],
+      grades:[], attendance:[], submissions:[],
+      posts:[
+        {id:'P001',type:'news',title:'Yangi o‘quv mavsumi boshlandi!',text:'Ibrohim akademi da 2026–2027 o‘quv mavsumi rasman boshlandi. Barcha o‘quvchilarga muvaffaqiyat tilaymiz.',date:'2026-11-25'},
+        {id:'P002',type:'announcement',title:'Nazorat ishi haqida e’lon',text:'28-noyabr kuni matematika fanidan nazorat ishi o‘tkaziladi. Tayyorgarlik ko‘rishni unutmang.',date:'2026-11-26'},
+        {id:'P003',type:'news',title:'Zamonaviy dars xonalari',text:'Platformamizda interaktiv darslar va yangi o‘quv materiallari qo‘shildi.',date:'2026-11-27'}
+      ],
+      salaryHistory:[
+        {id:'SH001',teacherId:'T001',amount:5500000,date:'2026-10-30'},
+        {id:'SH002',teacherId:'T002',amount:4800000,date:'2026-10-30'},
+        {id:'SH003',teacherId:'T003',amount:5200000,date:'2026-10-30'}
+      ],
+      info:{name:'Ibrohim akademi',about:'Zamonaviy ta’lim markazi. Biz o‘quvchilarga sifatli bilim berish, o‘qituvchilarga esa ishni osonlashtirish maqsadida yaratilganmiz. Platformamiz orqali darslar, baholar, davomat va maoshlar to‘liq avtomatlashtirilgan.',address:'Toshkent sh., Yunusobod tumani',phone:'+998 71 200 00 00',email:'info@ibrohimakademi.uz'}
+    };
+    // 3 ta guruh, har biriga 5 tadan o‘quvchi va bitta o‘qituvchi
+    db.groups=[1,2,3].map(i=>({
+      id:'G'+String(i).padStart(3,'0'), name:i+'-guruh', teacherId:'T'+String(i).padStart(3,'0'),
+      studentIds:db.students.filter(s=>s.groupId==='G'+String(i).padStart(3,'0')).map(s=>s.id)
+    }));
+    const vals=[5,4,5,3,4,5,4,5,3,4,5,5];
+    db.students.forEach((s,si)=>{
+      db.lessons.filter(l=>l.teacherId===s.teacherId).forEach((l,li)=>{
+        const v = vals[(si*2+li)%vals.length];
+        db.grades.push({id:uid('G'),studentId:s.id,teacherId:l.teacherId,lessonId:l.id,subject:l.subject,value:v,date:l.date});
+      });
+    });
+    const statuses=['present','present','present','late','present','absent','present'];
+    for(let i=11;i>=0;i--){
+      const d=new Date(); d.setDate(d.getDate()-i);
+      if(d.getDay()===0) continue;
+      const key=dateKey(d);
+      db.students.forEach((s,idx)=>{
+        db.attendance.push({id:uid('A'),studentId:s.id,date:key,status:statuses[(i+idx*2)%statuses.length]});
+      });
+    }
+    return db;
+  }
+  function loadDB(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){ const d=JSON.parse(raw); if(d && d.students && d.teachers) return d; }
+    }catch(e){ console.warn('LocalStorage o‘qish xatoligi',e); }
+    return seedDB();
+  }
+  let db = loadDB();
+  function saveDB(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+    catch(e){ toast('Saqlashda xatolik yuz berdi','error'); }
+  }
+  const resetDB = () => { db = seedDB(); saveDB(); };
+
+  /* ============================================================
+     3. HOLAT VA AVTORIZATSIYA
+     ============================================================ */
+  const state = {
+    role:null, user:null, page:'home', loginRole:'student',
+    filterSubject:'all', teacherAttDate:today(), adminAttDate:today(),
+    gradeForm:{studentId:'',lessonId:'',value:5,editId:null},
+    search:''
+  };
+
+  function showLoading(text='Yuklanmoqda...'){
+    $('#loadingText').textContent=text;
+    $('#loading').classList.remove('hidden');
+  }
+  function hideLoading(){ $('#loading').classList.add('hidden'); }
+
+  const ROLE_LOGIN = {
+    student:{title:'O‘quvchi kirishi',desc:'Darslar, baholar va davomatingizni kuzatib boring.',label:'O‘quvchi ID',placeholder:'S001',icon:'graduation',tone:'from-sky-400 to-blue-600'},
+    teacher:{title:'O‘qituvchi kirishi',desc:'Dars bering, baho qo‘ying, davomat belgilang.',label:'O‘qituvchi ID',placeholder:'T001',icon:'briefcase',tone:'from-violet-500 to-purple-700'},
+    admin:{title:'Administrator kirishi',desc:'Butun platformani boshqaring va nazorat qiling.',label:'Admin ID',placeholder:'admin',icon:'shield',tone:'from-slate-700 to-indigo-700'}
+  };
+  function setLoginRole(role){
+    if(!ROLE_LOGIN[role]) return;
+    state.loginRole=role;
+    const c=ROLE_LOGIN[role];
+    $$('.role-tab').forEach(b=>{
+      const cfg=ROLE_LOGIN[b.dataset.role];
+      b.classList.toggle('role-tab-active',b.dataset.role===role);
+      b.innerHTML=`${svg(cfg.icon,15)} ${ROLE_LABEL[b.dataset.role]}`;
+    });
+    $('#loginIcon').className=`w-14 h-14 rounded-2xl text-white grid place-items-center shadow-lg shrink-0 bg-gradient-to-br ${c.tone}`;
+    $('#loginIcon').innerHTML=svg(c.icon,27);
+    $('#loginTitle').textContent=c.title;
+    $('#loginDesc').textContent=c.desc;
+    $('#loginIdLabel').textContent=c.label;
+    $('#login-id').placeholder=c.placeholder;
+    $('#login-pw').value='';
+  }
+  function login(){
+    const role=state.loginRole;
+    const card=$('#card-login');
+    const id=($('#login-id').value||'').trim().toLowerCase();
+    const pw=$('#login-pw').value;
+    let user=null;
+    if(role==='admin') user=(db.admin.id.toLowerCase()===id && db.admin.password===pw)?db.admin:null;
+    if(role==='student') user=db.students.find(s=>s.id.toLowerCase()===id && s.password===pw)||null;
+    if(role==='teacher') user=db.teachers.find(t=>t.id.toLowerCase()===id && t.password===pw)||null;
+    if(!user){
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      toast('Kiritilgan ID yoki parol noto‘g‘ri','error','Kirish rad etildi');
+      return;
+    }
+    showLoading('Kabinet tayyorlanmoqda...');
+    setTimeout(()=>{
+      state.role=role; state.user=user; state.page='home';
+      state.gradeForm={studentId:'',lessonId:'',value:5,editId:null};
+      $('#loginView').classList.add('hidden');
+      $('#appView').classList.remove('hidden');
+      buildShell(); navigate('home');
+      hideLoading();
+      toast(`Xush kelibsiz, ${user.firstName}!`,'success','Muvaffaqiyatli kirish');
+    },700);
+  }
+  function logout(){
+    state.role=null; state.user=null; state.page='home';
+    $('#appView').classList.add('hidden');
+    $('#loginView').classList.remove('hidden');
+    $('#login-id').value=''; $('#login-pw').value='';
+    toast('Tizimdan chiqdingiz','info');
+  }
+
+  function buildShell(){
+    const role=state.role, u=state.user;
+    const color = role==='student'?'from-sky-400 to-blue-600':role==='teacher'?'from-violet-500 to-purple-700':'from-slate-700 to-indigo-700';
+    $('#sideLogo').innerHTML=svg('graduation',22);
+    $('#icoLogout').innerHTML=svg('logout',18);
+    $('#icoMenu').innerHTML=svg('menu',20);
+    $('#icoBell').innerHTML=svg('bell',19);
+    $('#loadIcon').innerHTML=svg('graduation',34);
+    $('#eye-login').innerHTML=svg('eye',17);
+    $('#sideNav').innerHTML=MENUS[role].map(m=>`<button class="nav-item" data-action="nav" data-page="${m.id}">${svg(m.icon,18)}<span>${esc(m.label)}</span></button>`).join('');
+    $('#sideAvatar').className=`avatar w-10 h-10 !text-xs bg-gradient-to-br ${color}`;
+    $('#sideAvatar').textContent=initials(`${u.firstName} ${u.lastName}`);
+    $('#sideName').textContent=`${u.firstName} ${u.lastName}`;
+    $('#sideId').textContent=`${ROLE_LABEL[role]} · ${u.id}`;
+    $('#topAvatar').className=`avatar w-9 h-9 !text-[11px] bg-gradient-to-br ${color}`;
+    $('#topAvatar').textContent=initials(`${u.firstName} ${u.lastName}`);
+    $('#topName').textContent=`${u.firstName} ${u.lastName}`;
+    $('#topRole').textContent=`${ROLE_LABEL[role]} · ${u.id}`;
+    $('#dateChip').innerHTML=`${svg('calendar',14)} ${new Date().toLocaleDateString('uz-UZ',{weekday:'long',day:'numeric',month:'long'})}`;
+  }
+  function navigate(page){
+    if(!MENUS[state.role].some(m=>m.id===page)) page='home';
+    state.page=page;
+    $$('#sideNav .nav-item').forEach(b=>b.classList.toggle('nav-active',b.dataset.page===page));
+    $('#pageTitle').textContent=TITLES[state.role][page];
+    $('#pageSub').textContent=SUBTITLES[state.role];
+    closeSidebar();
+    renderPage();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function openSidebar(){ $('#sidebar').classList.remove('-translate-x-full'); $('#sbOverlay').classList.remove('hidden'); }
+  function closeSidebar(){ $('#sidebar').classList.add('-translate-x-full'); $('#sbOverlay').classList.add('hidden'); }
+
+  /* ============================================================
+     4. UMUMIY UI KOMPONENTLARI
+     ============================================================ */
+  function statCard(icon,label,value,sub,tone='blue'){
+    const tones={blue:'from-sky-500 to-blue-600',violet:'from-violet-500 to-purple-700',green:'from-emerald-400 to-teal-600',amber:'from-amber-400 to-orange-600',rose:'from-rose-400 to-pink-600',slate:'from-slate-600 to-slate-900'};
+    return `<div class="card card-hover p-5 flex items-start gap-4">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${tones[tone]} text-white grid place-items-center shadow-lg shrink-0">${svg(icon,22)}</div>
+      <div class="min-w-0"><div class="text-[11px] text-slate-500 font-bold">${esc(label)}</div>
+      <div class="text-2xl font-extrabold text-slate-800 mt-1 leading-tight">${value}</div>
+      <div class="text-[10px] text-slate-400 mt-1">${esc(sub)}</div></div></div>`;
+  }
+  function avatarHTML(name,size='w-10 h-10',tone='from-sky-500 to-blue-600'){
+    return `<div class="avatar ${size} !text-[11px] bg-gradient-to-br ${tone}">${esc(initials(name))}</div>`;
+  }
+  function emptyState(text,icon='info'){
+    return `<div class="text-center py-12 text-slate-400"><div class="w-14 h-14 rounded-2xl bg-slate-100 grid place-items-center mx-auto mb-3">${svg(icon,26)}</div><p class="text-sm font-semibold">${esc(text)}</p></div>`;
+  }
+  function sectionTitle(title,sub=''){
+    return `<div class="flex items-center justify-between gap-3 mb-5"><div><h3 class="font-extrabold text-slate-800">${esc(title)}</h3>${sub?`<p class="text-[11px] text-slate-400 mt-1">${esc(sub)}</p>`:''}</div></div>`;
+  }
+  function statusChip(status){
+    const a=ATT[status]||ATT.absent;
+    return `<span class="chip ${a.cls}"><span class="w-1.5 h-1.5 rounded-full ${a.dot}"></span>${a.label}</span>`;
+  }
+  function gradeChip(v){
+    return `<span class="chip grade-${v}">${svg('star',12)} ${v}</span>`;
+  }
+  function teacherName(id){ const t=db.teachers.find(t=>t.id===id); return t?`${t.firstName} ${t.lastName}`:'Biriktirilmagan'; }
+  function studentName(id){ const s=db.students.find(s=>s.id===id); return s?`${s.firstName} ${s.lastName}`:'—'; }
+  function lessonsForStudent(s){ return db.lessons.filter(l=>l.teacherId===s.teacherId); }
+  function myStudents(){ return db.students.filter(s=>s.teacherId===state.user.id); }
+  function groupName(id){ const g=db.groups.find(x=>x.id===id); return g?g.name:'Guruhsiz'; }
+  function groupOf(id){ return db.groups.find(g=>g.studentIds.includes(id))||null; }
+  function syncGroupTeacher(gid){
+    const g=db.groups.find(x=>x.id===gid); if(!g) return;
+    g.studentIds.forEach(sid=>{ const s=db.students.find(x=>x.id===sid); if(s){ s.teacherId=g.teacherId; s.groupId=g.id; } });
+  }
+  function setStudentGroup(s,gid){
+    const oldId=s.groupId||'';
+    if(oldId && oldId!==gid){
+      const old=db.groups.find(g=>g.id===oldId);
+      if(old) old.studentIds=old.studentIds.filter(id=>id!==s.id);
+    }
+    s.groupId=gid||'';
+    if(gid){
+      const g=db.groups.find(x=>x.id===gid);
+      if(g){ s.teacherId=g.teacherId; if(!g.studentIds.includes(s.id)) g.studentIds.push(s.id); }
+    }
+  }
+  function distributeStudents(){
+    const perGroup=5;
+    db.students.forEach(s=>{ s.groupId=''; });
+    db.groups.forEach(g=>{ g.studentIds=[]; });
+    while(db.groups.length<3){
+      const n=db.groups.length+1;
+      db.groups.push({id:'G'+String(n).padStart(3,'0'),name:n+'-guruh',teacherId:db.teachers[(n-1)%Math.max(db.teachers.length,1)]?.id||'',studentIds:[]});
+    }
+    db.students.forEach((s,i)=>{
+      const g=db.groups[Math.floor(i/perGroup)%db.groups.length];
+      if(g){ setStudentGroup(s,g.id); }
+    });
+    db.groups.slice(0,3).forEach((g,i)=>{ if(db.teachers[i]) g.teacherId=db.teachers[i].id; syncGroupTeacher(g.id); });
+  }
+  function setupFilters(){
+    $$('[data-search]').forEach(inp=>{
+      inp.oninput=()=>{
+        const q=inp.value.toLowerCase().trim(), sel=inp.dataset.search;
+        $$(sel).forEach(row=>{ row.style.display=row.textContent.toLowerCase().includes(q)?'':'none'; });
+      };
+    });
+  }
+  function renderPage(){
+    const R = state.role==='student'?studentPages():state.role==='teacher'?teacherPages():adminPages();
+    const html = R[state.page] ? R[state.page]() : emptyState('Sahifa topilmadi');
+    $('#mainContent').innerHTML=`<div class="page-enter">${html}</div>`;
+    setupFilters();
+  }
+  /* ============================================================
+     5. O'QUVCHI KABINETI
+     ============================================================ */
+  function studentPages(){
+    const s=state.user;
+    const myGrades=db.grades.filter(g=>g.studentId===s.id);
+    const myLessons=lessonsForStudent(s);
+    const myAtt=db.attendance.filter(a=>a.studentId===s.id);
+    const attCount=st=>myAtt.filter(a=>a.status===st).length;
+    const attPct=myAtt.length?Math.round(attCount('present')/myAtt.length*100):0;
+    const avg=avgOf(myGrades);
+
+    return {
+      home(){
+        const recent=[...myGrades].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+        const news=db.posts.slice(-2).reverse();
+        return `
+        <div class="card hero relative overflow-hidden p-6 md:p-8 mb-6 text-white">
+          <div class="absolute -right-16 -top-24 w-72 h-72 rounded-full border-[30px] border-white/5 float"></div>
+          <div class="absolute right-32 bottom-[-90px] w-52 h-52 rounded-full bg-sky-400/20 blur-2xl float2"></div>
+          <div class="relative flex flex-col md:flex-row gap-5 items-start md:items-center">
+            ${avatarHTML(`${s.firstName} ${s.lastName}`,'w-16 h-16 !text-xl','from-sky-400 via-blue-500 to-violet-600')}
+            <div class="flex-1">
+              <span class="chip !bg-white/15 !border-white/20 !text-sky-100 mb-2">${svg('graduation',12)} O‘quvchi kabineti</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold">Assalomu alaykum, ${esc(s.firstName)} ${esc(s.lastName)}!</h2>
+              <p class="text-blue-100 text-xs mt-2">ID raqamingiz: <b class="text-white">${esc(s.id)}</b> · Guruh: <b class="text-white">${esc(groupName(s.groupId))}</b> · Mas’ul o‘qituvchi: <b class="text-white">${esc(teacherName(s.teacherId))}</b></p>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl px-5 py-4 backdrop-blur">
+              <div class="text-[10px] uppercase tracking-widest text-blue-200">O‘rtacha baho</div>
+              <div class="text-4xl font-extrabold text-sky-200 mt-1">${avg||'—'}</div>
+              <div class="text-[10px] text-blue-200 mt-1">Umumiy natija</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          ${statCard('star','O‘rtacha baho',avg||'—',`${myGrades.length} ta baho`,'blue')}
+          ${statCard('book','Darslar soni',myLessons.length,'Sizga biriktirilgan','violet')}
+          ${statCard('check','Davomat',attPct+'%',`${attCount('present')} kun ishtirok`,'green')}
+          ${statCard('award','Eng yuqori baho',myGrades.length?Math.max(...myGrades.map(g=>Number(g.value))):'—','Fanlar bo‘yicha','amber')}
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="card p-5 lg:col-span-2">
+            ${sectionTitle('So‘nggi baholar','O‘qituvchi tomonidan qo‘yilgan oxirgi baholar')}
+            ${recent.length?`<div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">Fan / dars</th><th class="th">Sana</th><th class="th">Baho</th></tr></thead><tbody>
+              ${recent.map(g=>`<tr><td class="td"><div class="font-bold text-slate-700">${esc(g.subject)}</div><div class="text-[11px] text-slate-400">${esc((db.lessons.find(l=>l.id===g.lessonId)||{}).title||'Fan bo‘yicha')}</div></td><td class="td text-slate-500">${fmt(g.date)}</td><td class="td">${gradeChip(g.value)}</td></tr>`).join('')}
+            </tbody></table></div>`:emptyState('Hali baholar qo‘yilmagan','star')}
+            <button class="btn btn-ghost btn-sm mt-4" data-action="nav" data-page="grades">Barcha baholar →</button>
+          </div>
+          <div class="card p-5">
+            ${sectionTitle('Dars jadvali','Eng so‘nggi qo‘shilgan darslar')}
+            <div class="space-y-3">
+              ${myLessons.slice(-4).reverse().map(l=>`
+                <button class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50 transition group" data-action="open-lesson" data-id="${l.id}">
+                  <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 grid place-items-center shrink-0">${svg('book',16)}</span>
+                  <div class="min-w-0"><div class="font-bold text-xs text-slate-700 truncate group-hover:text-blue-700">${esc(l.title)}</div><div class="text-[10px] text-slate-400">${esc(l.subject)} · ${fmt(l.date)}</div></div></div>
+                </button>`).join('')||emptyState('Darslar yo‘q','book')}
+            </div>
+            <button class="btn btn-ghost btn-sm mt-4 w-full" data-action="nav" data-page="lessons">Barcha darslar →</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-6">
+          ${news.map(p=>`<div class="card p-5 border-l-4 border-l-sky-400"><span class="chip chip-sky">${p.type==='news'?'Yangilik':'E’lon'}</span><h4 class="font-extrabold text-sm mt-3">${esc(p.title)}</h4><p class="text-xs text-slate-500 mt-2 line-clamp-2">${esc(p.text)}</p><div class="text-[10px] text-slate-400 mt-3">${fmt(p.date)}</div></div>`).join('')}
+        </div>`;
+      },
+
+      lessons(){
+        const subjects=['all',...new Set(myLessons.map(l=>l.subject))];
+        const list=state.filterSubject==='all'?myLessons:myLessons.filter(l=>l.subject===state.filterSubject);
+        return `
+        <div class="card p-5 mb-6 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase mr-2">${svg('filter',14)} Filtrlash:</span>
+          ${subjects.map(sub=>`<button class="chip ${state.filterSubject===sub?'chip-blue':'chip-slate'} hover:chip-blue transition" data-action="filter-subject" data-subject="${esc(sub)}">${sub==='all'?'Barchasi':esc(sub)}</button>`).join('')}
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          ${list.map(l=>{
+            const done=db.submissions.some(x=>x.lessonId===l.id && x.studentId===s.id);
+            return `<div class="card card-hover p-5 flex flex-col">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white grid place-items-center shrink-0">${svg('book',21)}</div>
+                <span class="chip chip-violet">${esc(l.subject)}</span>
+              </div>
+              <h3 class="font-extrabold text-slate-800 leading-snug">${esc(l.title)}</h3>
+              <p class="text-xs text-slate-500 mt-2 flex-1">${esc(l.description)}</p>
+              <div class="mt-4 p-3 rounded-xl bg-slate-50">
+                <div class="text-[10px] font-extrabold text-slate-500 uppercase mb-1">${svg('file',12)} Dars materiallari</div>
+                <div class="flex flex-wrap gap-1.5">${String(l.materials||'').split('·').map(m=>`<span class="chip chip-slate !text-[10px]">${esc(m.trim())}</span>`).join('')}</div>
+              </div>
+              <div class="mt-3 p-3 rounded-xl bg-amber-50/70 border border-amber-100">
+                <div class="text-[10px] font-extrabold text-amber-700 uppercase mb-1">${svg('edit',12)} Topshiriq</div>
+                <p class="text-[11px] text-amber-800">${esc(l.assignment||'Topshiriq berilmagan')}</p>
+              </div>
+              <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+                <span class="text-[10px] text-slate-400">${esc(teacherName(l.teacherId))} · ${fmt(l.date)}</span>
+                <div class="flex gap-2">
+                  <button class="btn btn-ghost btn-sm" data-action="open-lesson" data-id="${l.id}">Batafsil</button>
+                  <button class="btn ${done?'btn-ghost':'btn-primary'} btn-sm" data-action="submit-assignment" data-id="${l.id}" ${done?'disabled':''}>${done?'✓ Topshirildi':'Topshirish'}</button>
+                </div>
+              </div>
+            </div>`;
+          }).join('')||emptyState('Bu fan bo‘yicha darslar yo‘q','book')}
+        </div>`;
+      },
+
+      grades(){
+        const bySubject={};
+        myGrades.forEach(g=>{ (bySubject[g.subject]=bySubject[g.subject]||[]).push(g); });
+        const max=myGrades.length?Math.max(...myGrades.map(g=>Number(g.value))):0;
+        const min=myGrades.length?Math.min(...myGrades.map(g=>Number(g.value))):0;
+        const history=[...myGrades].sort((a,b)=>b.date.localeCompare(a.date));
+        return `
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          ${statCard('chart','Umumiy o‘rtacha',avg||'—','Barcha fanlar','blue')}
+          ${statCard('award','Eng yuqori',max||'—','Baho','green')}
+          ${statCard('trend','Eng past',min||'—','Baho','rose')}
+          ${statCard('file','Jami baholar',myGrades.length,'Ta qayd','violet')}
+        </div>
+        <div class="card p-5 mb-6 flex items-start gap-3 bg-blue-50/50">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 grid place-items-center shrink-0">${svg('lock',18)}</div>
+          <div><div class="font-bold text-xs text-slate-700">Baholarni faqat o‘qituvchi o‘zgartirishi mumkin</div><p class="text-[11px] text-slate-500 mt-1">Siz faqat o‘zingizga qo‘yilgan baholarni ko‘rishingiz mumkin. Boshqa o‘quvchilar ma’lumotlari yashirilgan.</p></div>
+        </div>
+        <div class="grid xl:grid-cols-2 gap-6">
+          <div class="card p-5">
+            ${sectionTitle('Fanlar bo‘yicha natijalar','Har bir fan bo‘yicha o‘rtacha baho')}
+            ${Object.keys(bySubject).length?Object.entries(bySubject).map(([sub,gs])=>{
+              const a=avgOf(gs), pct=a/5*100;
+              return `<div class="mb-5"><div class="flex items-center justify-between mb-2"><span class="text-xs font-extrabold text-slate-700">${esc(sub)}</span><span class="text-xs font-extrabold text-blue-600">${a} / 5</span></div>
+                <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-blue-600 bar-grow" style="--w:${pct}%"></div></div>
+                <div class="flex gap-1 mt-2">${gs.map(g=>gradeChip(g.value)).join('')}</div></div>`;
+            }).join(''):emptyState('Fanlar bo‘yicha baho yo‘q','chart')}
+          </div>
+          <div class="card p-5">
+            ${sectionTitle('Baholar tarixi','Barcha qo‘yilgan baholar kronologiyasi')}
+            ${history.length?`<div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">Fan</th><th class="th">Sana</th><th class="th">O‘qituvchi</th><th class="th">Baho</th></tr></thead><tbody>
+              ${history.map(g=>`<tr><td class="td font-semibold text-slate-700">${esc(g.subject)}</td><td class="td text-slate-500 whitespace-nowrap">${fmt(g.date)}</td><td class="td text-slate-500 whitespace-nowrap">${esc(teacherName(g.teacherId))}</td><td class="td">${gradeChip(g.value)}</td></tr>`).join('')}
+            </tbody></table></div>`:emptyState('Tarix mavjud emas','clock')}
+          </div>
+        </div>`;
+      },
+
+      attendance(){
+        const list=[...myAtt].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+        return `
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          ${statCard('check','Kelgan kunlar',attCount('present'),'Ishtirok etgan','green')}
+          ${statCard('x','Qoldirilgan',attCount('absent'),'Dars qoldirgan','rose')}
+          ${statCard('clock','Kechikkan',attCount('late'),'Kechikishlar','amber')}
+          ${statCard('chart','Davomat foizi',attPct+'%','Umumiy ko‘rsatkich','blue')}
+        </div>
+        <div class="card p-5 mb-6">
+          ${sectionTitle('Davomat ko‘rsatkichi','Kelgan kunlarning umumiy darslarga nisbati')}
+          <div class="h-4 rounded-full bg-slate-100 overflow-hidden flex">
+            <div class="bg-emerald-500 bar-grow" style="--w:${myAtt.length?attCount('present')/myAtt.length*100:0}%"></div>
+            <div class="bg-amber-400 bar-grow" style="--w:${myAtt.length?attCount('late')/myAtt.length*100:0}%"></div>
+            <div class="bg-rose-400 bar-grow" style="--w:${myAtt.length?attCount('absent')/myAtt.length*100:0}%"></div>
+          </div>
+          <div class="flex flex-wrap gap-4 mt-4 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500"></i> Keldi: ${attCount('present')}</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-amber-400"></i> Kechikdi: ${attCount('late')}</span>
+            <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-rose-400"></i> Kelmadi: ${attCount('absent')}</span>
+          </div>
+        </div>
+        <div class="card p-5">
+          ${sectionTitle('Kunlar bo‘yicha davomat','Oxirgi 30 kun')}
+          ${list.length?`<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${list.map(a=>`
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-blue-50 transition">
+              <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-white grid place-items-center text-slate-500 shadow-sm">${svg('calendar',16)}</span>
+              <div><div class="text-xs font-bold text-slate-700">${fmt(a.date)}</div><div class="text-[10px] text-slate-400">${esc(teacherName(a.teacherId||s.teacherId))}</div></div></div>
+              ${statusChip(a.status)}
+            </div>`).join('')}</div>`:emptyState('Davomat ma’lumoti yo‘q','calendar')}
+        </div>`;
+      },
+
+      info(){
+        const news=db.posts.filter(p=>p.type==='news').slice().reverse();
+        const ann=db.posts.filter(p=>p.type==='announcement').slice().reverse();
+        return `
+        <div class="card hero relative overflow-hidden p-6 md:p-8 mb-6 text-white">
+          <div class="absolute right-0 top-0 w-64 h-64 rounded-full bg-white/5 blur-2xl float"></div>
+          <div class="relative max-w-3xl">
+            <span class="chip !bg-white/15 !border-white/20 !text-sky-100 mb-3">${svg('info',12)} O‘quv markazi</span>
+            <h2 class="text-2xl md:text-3xl font-extrabold">${esc(db.info.name)}</h2>
+            <p class="text-sm text-blue-100 mt-3 leading-relaxed">${esc(db.info.about)}</p>
+            <div class="flex flex-wrap gap-5 mt-5 text-xs text-blue-100">
+              <span class="flex items-center gap-2">${svg('home',15)} ${esc(db.info.address)}</span>
+              <span class="flex items-center gap-2">${svg('message',15)} ${esc(db.info.phone)}</span>
+              <span class="flex items-center gap-2">${svg('info',15)} ${esc(db.info.email)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="card p-5">
+            ${sectionTitle('E’lonlar','Markaz va o‘qituvchilar e’lonlari')}
+            <div class="space-y-3">${ann.map(p=>`<div class="p-4 rounded-xl border border-amber-100 bg-amber-50/50">
+              <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-sm text-slate-800">${esc(p.title)}</h4><span class="chip chip-amber shrink-0">E’lon</span></div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(p.text)}</p><div class="text-[10px] text-slate-400 mt-3">${fmt(p.date)}</div>
+            </div>`).join('')||emptyState('E’lonlar yo‘q','bell')}</div>
+          </div>
+          <div class="card p-5">
+            ${sectionTitle('Yangiliklar','Platformadagi so‘nggi yangiliklar')}
+            <div class="space-y-3">${news.map(p=>`<div class="p-4 rounded-xl border border-sky-100 bg-sky-50/50">
+              <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-sm text-slate-800">${esc(p.title)}</h4><span class="chip chip-sky shrink-0">Yangilik</span></div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(p.text)}</p><div class="text-[10px] text-slate-400 mt-3">${fmt(p.date)}</div>
+            </div>`).join('')||emptyState('Yangiliklar yo‘q','message')}</div>
+          </div>
+        </div>`;
+      }
+    };
+  }
+  /* ============================================================
+     6. O'QITUVCHI KABINETI
+     ============================================================ */
+  function teacherPages(){
+    const t=state.user;
+    const students=myStudents();
+    const lessons=db.lessons.filter(l=>l.teacherId===t.id);
+    const grades=db.grades.filter(g=>g.teacherId===t.id);
+    const att=db.attendance.filter(a=>a.teacherId===t.id);
+    const todayAtt=att.filter(a=>a.date===today());
+
+    return {
+      home(){
+        const dist=[1,2,3,4,5].map(v=>grades.filter(g=>Number(g.value)===v).length);
+        const mx=Math.max(...dist,1);
+        return `
+        <div class="card hero relative overflow-hidden p-6 md:p-8 mb-6 text-white">
+          <div class="absolute -right-10 -top-20 w-64 h-64 rounded-full border-[28px] border-white/5 float"></div>
+          <div class="relative flex flex-col md:flex-row items-start md:items-center gap-5">
+            ${avatarHTML(`${t.firstName} ${t.lastName}`,'w-16 h-16 !text-xl','from-violet-500 to-purple-700')}
+            <div class="flex-1">
+              <span class="chip !bg-white/15 !border-white/20 !text-violet-100 mb-2">${svg('briefcase',12)} O‘qituvchi kabineti</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold">Assalomu alaykum, ${esc(t.firstName)} ${esc(t.lastName)}!</h2>
+              <p class="text-blue-100 text-xs mt-2">ID: <b class="text-white">${esc(t.id)}</b> · Telefon: <b class="text-white">${esc(t.phone||'—')}</b></p>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-2xl px-5 py-4 text-center">
+              <div class="text-3xl font-extrabold text-violet-200">${students.length}</div>
+              <div class="text-[10px] text-blue-200 uppercase tracking-wider mt-1">O‘quvchi</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          ${statCard('users','O‘quvchilar soni',students.length,`${t.id} ga biriktirilgan`,'violet')}
+          ${statCard('book','Darslar soni',lessons.length,'Joylangan darslar','blue')}
+          ${statCard('star','Qo‘yilgan baholar',grades.length,`O‘rtacha ${avgOf(grades)}`,'amber')}
+          ${statCard('calendar','Bugungi davomat',todayAtt.length,`${fmt(today())}`,'green')}
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="card p-5">
+            ${sectionTitle('Baho taqsimoti','Qo‘yilgan baholar soni')}
+            <div class="flex items-end gap-3 h-40 pt-4">
+              ${dist.map((n,i)=>`<div class="flex-1 flex flex-col items-center justify-end gap-2">
+                <span class="text-[11px] font-extrabold text-slate-500">${n}</span>
+                <div class="w-full rounded-t-xl bg-gradient-to-t ${i===4?'from-emerald-400 to-teal-500':i===3?'from-blue-500 to-sky-400':'from-violet-500 to-purple-400'} bar-grow" style="--w:100%;height:${Math.max(6,n/mx*100)}%"></div>
+                <span class="text-[11px] font-bold text-slate-400">${i+1}</span></div>`).join('')}
+            </div>
+          </div>
+          <div class="card p-5 lg:col-span-2">
+            ${sectionTitle('O‘quvchilar ko‘rsatkichi','O‘rtacha baho va davomat foizi')}
+            ${students.length?`<div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">O‘quvchi</th><th class="th">O‘rtacha</th><th class="th">Davomat</th><th class="th">Baholar</th></tr></thead><tbody>
+              ${students.map(s=>{
+                const g=db.grades.filter(x=>x.studentId===s.id), a=db.attendance.filter(x=>x.studentId===s.id);
+                const p=a.length?Math.round(a.filter(x=>x.status==='present').length/a.length*100):0;
+                return `<tr><td class="td"><div class="flex items-center gap-2">${avatarHTML(`${s.firstName} ${s.lastName}`,'w-8 h-8 !text-[10px]')}<div><div class="font-bold text-slate-700">${esc(s.firstName)} ${esc(s.lastName)}</div><div class="text-[10px] text-slate-400">${esc(s.id)}</div></div></div></td>
+                  <td class="td"><span class="chip chip-blue">${avgOf(g)||'—'}</span></td>
+                  <td class="td"><span class="chip ${p>=75?'chip-green':p>=50?'chip-amber':'chip-rose'}">${p}%</span></td>
+                  <td class="td text-slate-500">${g.length} ta</td></tr>`;
+              }).join('')}
+            </tbody></table></div>`:emptyState('O‘quvchilar biriktirilmagan','users')}
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 mt-6">
+          <button class="card card-hover p-5 text-left flex items-center gap-4" data-action="nav" data-page="attendance"><div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 grid place-items-center">${svg('check',20)}</div><div><div class="font-extrabold text-sm">Davomat belgilash</div><div class="text-[11px] text-slate-400">Bugungi kun uchun</div></div></button>
+          <button class="card card-hover p-5 text-left flex items-center gap-4" data-action="nav" data-page="grades"><div class="w-11 h-11 rounded-xl bg-violet-100 text-violet-600 grid place-items-center">${svg('star',20)}</div><div><div class="font-extrabold text-sm">Baho qo‘yish</div><div class="text-[11px] text-slate-400">Fan yoki dars bo‘yicha</div></div></button>
+          <button class="card card-hover p-5 text-left flex items-center gap-4" data-action="nav" data-page="lessons"><div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 grid place-items-center">${svg('plus',20)}</div><div><div class="font-extrabold text-sm">Yangi dars</div><div class="text-[11px] text-slate-400">Material qo‘shish</div></div></button>
+        </div>`;
+      },
+
+      students(){
+        return `
+        <div class="card p-4 mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <div class="relative flex-1">${svg('search',17,'absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none')}<input class="input !pl-10" data-search="[data-student-row]" placeholder="Ism, familiya yoki ID bo‘yicha qidirish..."></div>
+          <span class="chip chip-violet self-center">${students.length} ta o‘quvchi</span>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          ${students.map(s=>{
+            const g=db.grades.filter(x=>x.studentId===s.id), a=db.attendance.filter(x=>x.studentId===s.id);
+            const p=a.length?Math.round(a.filter(x=>x.status==='present').length/a.length*100):0;
+            return `<div class="card card-hover p-5" data-student-row>
+              <div class="flex items-center gap-3 mb-4">${avatarHTML(`${s.firstName} ${s.lastName}`,'w-12 h-12','from-sky-500 to-blue-600')}
+                <div class="min-w-0 flex-1"><div class="font-extrabold text-sm truncate">${esc(s.firstName)} ${esc(s.lastName)}</div><div class="text-[11px] text-slate-400">ID: ${esc(s.id)} · ${esc(groupName(s.groupId))}</div></div>
+                <span class="chip chip-violet">${esc(groupName(s.groupId))}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+                <div class="rounded-xl bg-slate-50 py-2"><div class="font-extrabold text-slate-700">${avgOf(g)||'—'}</div><div class="text-[9px] text-slate-400">O‘rtacha</div></div>
+                <div class="rounded-xl bg-slate-50 py-2"><div class="font-extrabold text-slate-700">${p}%</div><div class="text-[9px] text-slate-400">Davomat</div></div>
+                <div class="rounded-xl bg-slate-50 py-2"><div class="font-extrabold text-slate-700">${g.length}</div><div class="text-[9px] text-slate-400">Baho</div></div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-ghost btn-sm flex-1" data-action="student-info" data-id="${s.id}">Ma’lumot</button>
+                <button class="btn btn-primary btn-sm flex-1" data-action="nav" data-page="grades" data-student="${s.id}">Baholash</button>
+              </div>
+            </div>`;
+          }).join('')||emptyState('Sizga o‘quvchi biriktirilmagan','users')}
+        </div>`;
+      },
+
+      attendance(){
+        const date=state.teacherAttDate;
+        const records=att.filter(a=>a.date===date);
+        const history=[...att].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,50);
+        return `
+        <div class="card p-5 mb-6 flex flex-col sm:flex-row gap-4 items-stretch sm:items-end">
+          <div class="flex-1"><label class="lbl">Davomat sanasi</label><input type="date" id="teacherDate" class="input" value="${date}"></div>
+          <div class="flex gap-2"><button class="btn btn-ghost" data-action="set-today">${svg('refresh',15)} Bugun</button>
+            <div class="chip chip-green self-center">Keldi: ${records.filter(a=>a.status==='present').length}</div>
+            <div class="chip chip-rose self-center">Kelmadi: ${records.filter(a=>a.status==='absent').length}</div>
+            <div class="chip chip-amber self-center">Kechikdi: ${records.filter(a=>a.status==='late').length}</div>
+          </div>
+        </div>
+        <div class="card p-5 mb-6">
+          ${sectionTitle(`${fmt(date)} uchun davomat`,'Har bir o‘quvchi uchun holat belgilang')}
+          ${students.length?`<div class="space-y-3">${students.map(s=>{
+            const rec=records.find(a=>a.studentId===s.id);
+            return `<div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 rounded-xl bg-slate-50">
+              <div class="flex items-center gap-3 flex-1 min-w-0">${avatarHTML(`${s.firstName} ${s.lastName}`,'w-9 h-9 !text-[10px]')}
+                <div class="min-w-0"><div class="text-xs font-bold text-slate-700 truncate">${esc(s.firstName)} ${esc(s.lastName)}</div><div class="text-[10px] text-slate-400">${esc(s.id)}</div></div></div>
+              <div class="flex gap-2">
+                ${Object.entries(ATT).map(([k,v])=>`<button class="chip ${rec&&rec.status===k?v.cls:'chip-slate'} hover:opacity-80 transition" data-action="att-set" data-id="${s.id}" data-status="${k}">${svg(v.icon,12)} ${v.label}</button>`).join('')}
+              </div></div>`;
+          }).join('')}</div>`:emptyState('O‘quvchi yo‘q','users')}
+        </div>
+        <div class="card p-5">
+          ${sectionTitle('Davomat tarixi','Oxirgi 50 qayd')}
+          ${history.length?`<div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">O‘quvchi</th><th class="th">Sana</th><th class="th">Holat</th><th class="th"></th></tr></thead><tbody>
+            ${history.map(a=>`<tr><td class="td font-semibold text-slate-700">${esc(studentName(a.studentId))}</td><td class="td text-slate-500 whitespace-nowrap">${fmt(a.date)}</td><td class="td">${statusChip(a.status)}</td>
+            <td class="td"><button class="btn btn-danger btn-icon btn-sm" data-action="att-delete" data-id="${a.id}" title="O‘chirish">${svg('trash',14)}</button></td></tr>`).join('')}
+          </tbody></table></div>`:emptyState('Tarix yo‘q','calendar')}
+        </div>`;
+      },
+
+      grades(){
+        const f=state.gradeForm;
+        const lessonOpts=lessons.map(l=>`<option value="${l.id}" ${selected(f.lessonId,l.id)}>${esc(l.subject)} · ${esc(l.title)}</option>`).join('');
+        const subjectOpts=SUBJECTS.map(s=>`<option value="subject:${s}" ${selected(f.lessonId,'subject:'+s)}>${s}</option>`).join('');
+        const history=[...grades].sort((a,b)=>b.date.localeCompare(a.date));
+        return `
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="card p-5 lg:col-span-1">
+            ${sectionTitle(f.editId?'Bahoni tahrirlash':'Yangi baho qo‘yish',f.editId?'Tanlangan baho yangilanadi':'O‘quvchi, fan va bahoni tanlang')}
+            <div class="space-y-4">
+              <div><label class="lbl">O‘quvchi</label><select id="gradeStudent" class="input"><option value="">Tanlang...</option>${students.map(s=>`<option value="${s.id}" ${selected(f.studentId,s.id)}>${esc(s.firstName)} ${esc(s.lastName)} · ${esc(s.id)}</option>`).join('')}</select></div>
+              <div><label class="lbl">Fan yoki dars</label><select id="gradeLesson" class="input"><option value="">Tanlang...</option>${lessonOpts}${subjectOpts}</select></div>
+              <div><label class="lbl">Baho</label><div class="flex gap-2 justify-between">
+                ${[2,3,4,5].map(v=>`<button type="button" class="grad-btn grade-${v} ${f.value===v?'active':''}" data-action="grade-pick" data-value="${v}">${v}</button>`).join('')}
+              </div></div>
+              <div class="flex gap-2">
+                <button class="btn btn-primary flex-1" data-action="grade-save">${svg('save',16)} ${f.editId?'Yangilash':'Saqlash'}</button>
+                ${f.editId?`<button class="btn btn-ghost" data-action="grade-cancel">Bekor</button>`:''}
+              </div>
+            </div>
+          </div>
+          <div class="card p-5 lg:col-span-2">
+            ${sectionTitle('Qo‘yilgan baholar',`Jami ${grades.length} ta baho`)}
+            <div class="relative mb-4">${svg('search',16,'absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none')}<input class="input !pl-10" data-search="[data-grade-row]" placeholder="O‘quvchi yoki fan qidirish..."></div>
+            ${history.length?`<div class="overflow-x-auto max-h-[520px]"><table class="w-full"><thead><tr><th class="th">O‘quvchi</th><th class="th">Fan / dars</th><th class="th">Sana</th><th class="th">Baho</th><th class="th">Amal</th></tr></thead><tbody>
+              ${history.map(g=>`<tr data-grade-row><td class="td font-semibold text-slate-700 whitespace-nowrap">${esc(studentName(g.studentId))}</td>
+              <td class="td"><div class="font-semibold text-slate-700">${esc(g.subject)}</div><div class="text-[10px] text-slate-400">${esc((db.lessons.find(l=>l.id===g.lessonId)||{}).title||'Fan bo‘yicha')}</div></td>
+              <td class="td text-slate-500 whitespace-nowrap">${fmt(g.date)}</td><td class="td">${gradeChip(g.value)}</td>
+              <td class="td"><div class="flex gap-1"><button class="btn btn-ghost btn-icon btn-sm" data-action="grade-edit" data-id="${g.id}" title="Tahrirlash">${svg('edit',14)}</button>
+              <button class="btn btn-danger btn-icon btn-sm" data-action="grade-delete" data-id="${g.id}" title="O‘chirish">${svg('trash',14)}</button></div></td></tr>`).join('')}
+            </tbody></table></div>`:emptyState('Hali baho qo‘yilmagan','star')}
+          </div>
+        </div>`;
+      },
+
+      lessons(){
+        return `
+        <div class="flex justify-between items-center mb-6 gap-3 flex-wrap">
+          <div><h3 class="font-extrabold text-slate-700">Darslarim</h3><p class="text-[11px] text-slate-400">Jami ${lessons.length} ta dars · o‘quvchilaringizga avtomatik ko‘rinadi</p></div>
+          <button class="btn btn-primary" data-action="lesson-add">${svg('plus',16)} Yangi dars qo‘shish</button>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+          ${lessons.map(l=>{
+            const done=db.submissions.filter(x=>x.lessonId===l.id).length;
+            return `<div class="card card-hover p-5 flex flex-col">
+              <div class="flex items-start justify-between mb-3"><div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white grid place-items-center">${svg('book',20)}</div>
+                <span class="chip chip-violet">${esc(l.subject)}</span></div>
+              <h4 class="font-extrabold text-slate-800">${esc(l.title)}</h4>
+              <p class="text-xs text-slate-500 mt-2 flex-1 line-clamp-3">${esc(l.description)}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">${String(l.materials||'').split('·').map(m=>`<span class="chip chip-slate !text-[10px]">${esc(m.trim())}</span>`).join('')}</div>
+              <div class="text-[10px] text-slate-400 mt-3">${fmt(l.date)} · ${done} ta topshiriq</div>
+              <div class="flex gap-2 mt-4 pt-4 border-t border-slate-100">
+                <button class="btn btn-ghost btn-sm flex-1" data-action="open-lesson" data-id="${l.id}">Ko‘rish</button>
+                <button class="btn btn-ghost btn-sm" data-action="lesson-edit" data-id="${l.id}">${svg('edit',14)}</button>
+                <button class="btn btn-danger btn-sm" data-action="lesson-delete" data-id="${l.id}">${svg('trash',14)}</button>
+              </div>
+            </div>`;
+          }).join('')||emptyState('Hali dars qo‘shilmagan','book')}
+        </div>`;
+      },
+
+      info(){ return infoPageHTML(); }
+    };
+  }
+
+  function infoPageHTML(){
+    const news=db.posts.filter(p=>p.type==='news').slice().reverse();
+    const ann=db.posts.filter(p=>p.type==='announcement').slice().reverse();
+    return `
+    <div class="card hero relative overflow-hidden p-6 md:p-8 mb-6 text-white">
+      <div class="absolute right-0 -top-16 w-64 h-64 rounded-full bg-white/5 blur-2xl float"></div>
+      <div class="relative max-w-3xl"><span class="chip !bg-white/15 !border-white/20 !text-sky-100 mb-3">${svg('info',12)} Markaz haqida</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold">${esc(db.info.name)}</h2>
+        <p class="text-sm text-blue-100 mt-3 leading-relaxed">${esc(db.info.about)}</p>
+        <div class="flex flex-wrap gap-5 mt-5 text-xs text-blue-100">
+          <span class="flex items-center gap-2">${svg('home',15)} ${esc(db.info.address)}</span>
+          <span class="flex items-center gap-2">${svg('message',15)} ${esc(db.info.phone)}</span>
+          <span class="flex items-center gap-2">${svg('info',15)} ${esc(db.info.email)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="card p-5">${sectionTitle('E’lonlar','')}
+        <div class="space-y-3">${ann.map(p=>`<div class="p-4 rounded-xl bg-amber-50/60 border border-amber-100"><h4 class="font-extrabold text-sm">${esc(p.title)}</h4><p class="text-xs text-slate-600 mt-2">${esc(p.text)}</p><div class="text-[10px] text-slate-400 mt-2">${fmt(p.date)}</div></div>`).join('')||emptyState('E’lon yo‘q','bell')}</div></div>
+      <div class="card p-5">${sectionTitle('Yangiliklar','')}
+        <div class="space-y-3">${news.map(p=>`<div class="p-4 rounded-xl bg-sky-50/60 border border-sky-100"><h4 class="font-extrabold text-sm">${esc(p.title)}</h4><p class="text-xs text-slate-600 mt-2">${esc(p.text)}</p><div class="text-[10px] text-slate-400 mt-2">${fmt(p.date)}</div></div>`).join('')||emptyState('Yangilik yo‘q','message')}</div></div>
+    </div>`;
+  }
+  /* ============================================================
+     7. ADMINISTRATOR KABINETI
+     ============================================================ */
+  function adminPages(){
+    const totalPaid=db.salaryHistory.reduce((s,x)=>s+Number(x.amount||0),0);
+    const attAll=db.attendance;
+    const attPct=attAll.length?Math.round(attAll.filter(a=>a.status==='present').length/attAll.length*100):0;
+    return {
+      home(){
+        const recent=[...db.salaryHistory].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+        const counts=['present','late','absent'].map(st=>attAll.filter(a=>a.status===st).length);
+        return `
+        <div class="card hero relative overflow-hidden p-6 md:p-8 mb-6 text-white">
+          <div class="absolute -right-14 -top-20 w-72 h-72 rounded-full border-[30px] border-white/5 float"></div>
+          <div class="relative flex flex-col md:flex-row items-start md:items-center gap-5">
+            ${avatarHTML(`${db.admin.firstName} ${db.admin.lastName}`,'w-16 h-16 !text-xl','from-slate-700 to-indigo-700')}
+            <div class="flex-1"><span class="chip !bg-white/15 !border-white/20 !text-sky-100 mb-2">${svg('shield',12)} Boshqaruv paneli</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold">Platforma nazorati</h2>
+              <p class="text-blue-100 text-xs mt-2">Admin ID: <b class="text-white">${esc(db.admin.id)}</b> · Barcha ma’lumotlar to‘liq ko‘rinadi</p></div>
+            <button class="btn btn-ghost !bg-white/15 !text-white hover:!bg-white/25" data-action="reset-db">${svg('refresh',15)} Demoni tiklash</button>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-6">
+          ${statCard('users','Jami o‘quvchilar',db.students.length,'Platformada ro‘yxatdan o‘tgan','blue')}
+          ${statCard('briefcase','Jami o‘qituvchilar',db.teachers.length,'Faol pedagoglar','violet')}
+          ${statCard('book','Jami darslar',db.lessons.length,'Joylangan materiallar','green')}
+          ${statCard('star','Jami baholar',db.grades.length,`O‘rtacha ${avgOf(db.grades)}`,'amber')}
+          ${statCard('calendar','Davomat foizi',attPct+'%',`${attAll.length} qayd`,'slate')}
+          ${statCard('layers','Jami guruhlar',db.groups.length,`${db.students.filter(s=>!s.groupId).length} guruchsiz`,'violet')}
+          ${statCard('wallet','Jami to‘langan',money(totalPaid),'Oylik maoshlar','rose')}
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="card p-5">
+            ${sectionTitle('Davomat statistikasi','Barcha o‘quvchilar bo‘yicha')}
+            ${['present','late','absent'].map((st,i)=>`<div class="mb-4">
+              <div class="flex justify-between text-xs mb-1.5"><span class="font-bold text-slate-600">${ATT[st].label}</span><span class="font-extrabold text-slate-700">${counts[i]}</span></div>
+              <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full ${ATT[st].dot} bar-grow" style="--w:${attAll.length?counts[i]/attAll.length*100:0}%"></div></div>
+            </div>`).join('')}
+            <div class="text-[10px] text-slate-400 mt-5">Jami qaydlar: ${attAll.length}</div>
+          </div>
+          <div class="card p-5 lg:col-span-2">
+            ${sectionTitle('Oyliklar holati','O‘qituvchilar bo‘yicha to‘lovlar')}
+            <div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">O‘qituvchi</th><th class="th">Oylik</th><th class="th">Holat</th><th class="th">Sana</th></tr></thead><tbody>
+              ${db.teachers.map(t=>`<tr><td class="td font-semibold text-slate-700">${esc(t.firstName)} ${esc(t.lastName)}</td><td class="td whitespace-nowrap">${money(t.salary)}</td>
+                <td class="td"><span class="chip ${t.salaryPaid?'chip-green':'chip-amber'}">${t.salaryPaid?'To‘langan':'Kutilmoqda'}</span></td><td class="td text-slate-500 whitespace-nowrap">${t.salaryPaidDate?fmt(t.salaryPaidDate):'—'}</td></tr>`).join('')}
+            </tbody></table></div>
+            <button class="btn btn-ghost btn-sm mt-4" data-action="nav" data-page="salary">Boshqarish →</button>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mt-6">
+          <div class="card p-5">${sectionTitle('Tezkor amallar','Eng ko‘p ishlatiladigan bo‘limlar')}
+            <div class="grid grid-cols-2 gap-3">
+              <button class="btn btn-ghost justify-start" data-action="nav" data-page="students">${svg('plus',16)} O‘quvchi qo‘shish</button>
+              <button class="btn btn-ghost justify-start" data-action="nav" data-page="groups">${svg('layers',16)} Guruhlar</button>
+              <button class="btn btn-ghost justify-start" data-action="nav" data-page="teachers">${svg('user',16)} O‘qituvchi</button>
+              <button class="btn btn-ghost justify-start" data-action="nav" data-page="attendance">${svg('calendar',16)} Davomat</button>
+              <button class="btn btn-ghost justify-start" data-action="nav" data-page="info">${svg('message',16)} E’lon yozish</button>
+            </div></div>
+          <div class="card p-5">${sectionTitle('So‘nggi to‘lovlar','')}
+            ${recent.map(x=>`<div class="flex items-center justify-between py-2.5 border-b border-slate-100 last:border-0"><div class="flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 grid place-items-center">${svg('wallet',15)}</span><div><div class="text-xs font-bold text-slate-700">${esc(studentName(x.teacherId)!=='—'?teacherName(x.teacherId):'O‘qituvchi')}</div><div class="text-[10px] text-slate-400">${fmt(x.date)}</div></div></div><b class="text-xs text-slate-700">${money(x.amount)}</b></div>`).join('')||emptyState('To‘lov yo‘q','wallet')}
+          </div>
+        </div>`;
+      },
+
+      students(){
+        return `
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+          <div><h3 class="font-extrabold text-slate-700">O‘quvchilar ro‘yxati</h3><p class="text-[11px] text-slate-400">Jami ${db.students.length} ta o‘quvchi</p></div>
+          <button class="btn btn-primary" data-action="student-add">${svg('plus',16)} Yangi o‘quvchi qo‘shish</button>
+        </div>
+        <div class="card p-5">
+          <div class="relative mb-4">${svg('search',17,'absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none')}<input class="input !pl-10" data-search="[data-student-row]" placeholder="Ism, ID yoki o‘qituvchi bo‘yicha qidirish..."></div>
+          <div class="overflow-x-auto"><table class="w-full"><thead><tr>
+            <th class="th">O‘quvchi</th><th class="th">ID / Parol</th><th class="th">Guruh</th><th class="th">O‘qituvchi</th><th class="th">Natija</th><th class="th">Amal</th>
+          </tr></thead><tbody>
+            ${db.students.map(s=>{
+              const g=db.grades.filter(x=>x.studentId===s.id), a=db.attendance.filter(x=>x.studentId===s.id);
+              const p=a.length?Math.round(a.filter(x=>x.status==='present').length/a.length*100):0;
+              return `<tr data-student-row>
+                <td class="td"><div class="flex items-center gap-2">${avatarHTML(`${s.firstName} ${s.lastName}`,'w-9 h-9 !text-[10px]')}<div><div class="font-bold text-slate-700 whitespace-nowrap">${esc(s.firstName)} ${esc(s.lastName)}</div><div class="text-[10px] text-slate-400">${esc(s.phone||'—')}</div></div></div></td>
+                <td class="td"><div class="flex items-center gap-2"><span class="chip chip-blue">${esc(s.id)}</span><span class="text-[10px] text-slate-400">/ ${esc(s.password)}</span>
+                  <button class="text-slate-400 hover:text-blue-600" data-action="copy" data-text="${esc(s.id+' / '+s.password)}" title="Nusxalash">${svg('copy',13)}</button></div></td>
+                <td class="td"><span class="chip chip-violet">${esc(groupName(s.groupId))}</span></td>
+                <td class="td"><select class="input !py-1.5 !text-[11px] !w-auto min-w-[150px]" data-action="assign-teacher" data-id="${s.id}">
+                  <option value="">Biriktirilmagan</option>${db.teachers.map(t=>`<option value="${t.id}" ${selected(s.teacherId,t.id)}>${esc(t.firstName)} ${esc(t.lastName)}</option>`).join('')}</select></td>
+                <td class="td"><span class="chip chip-green">${avgOf(g)||'—'}</span> <span class="chip chip-slate">${p}%</span></td>
+                <td class="td"><div class="flex gap-1"><button class="btn btn-ghost btn-icon btn-sm" data-action="student-edit" data-id="${s.id}" title="Tahrirlash">${svg('edit',14)}</button>
+                  <button class="btn btn-danger btn-icon btn-sm" data-action="student-delete" data-id="${s.id}" title="O‘chirish">${svg('trash',14)}</button></div></td></tr>`;
+            }).join('')}
+          </tbody></table></div>
+          ${db.students.length?'':emptyState('O‘quvchilar yo‘q','users')}
+        </div>`;
+      },
+
+      teachers(){
+        return `
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+          <div><h3 class="font-extrabold text-slate-700">O‘qituvchilar ro‘yxati</h3><p class="text-[11px] text-slate-400">Jami ${db.teachers.length} ta o‘qituvchi</p></div>
+          <button class="btn btn-primary" data-action="teacher-add">${svg('plus',16)} Yangi o‘qituvchi qo‘shish</button>
+        </div>
+        <div class="card p-5">
+          <div class="relative mb-4">${svg('search',17,'absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none')}<input class="input !pl-10" data-search="[data-teacher-row]" placeholder="Ism yoki ID bo‘yicha qidirish..."></div>
+          <div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">O‘qituvchi</th><th class="th">ID / Parol</th><th class="th">O‘quvchilar</th><th class="th">Oylik</th><th class="th">Amal</th></tr></thead><tbody>
+            ${db.teachers.map(t=>`
+              <tr data-teacher-row><td class="td"><div class="flex items-center gap-2">${avatarHTML(`${t.firstName} ${t.lastName}`,'w-9 h-9 !text-[10px]','from-violet-500 to-purple-700')}
+                <div><div class="font-bold text-slate-700 whitespace-nowrap">${esc(t.firstName)} ${esc(t.lastName)}</div><div class="text-[10px] text-slate-400">${esc(t.phone||'—')}</div></div></div></td>
+              <td class="td"><span class="chip chip-violet">${esc(t.id)}</span> <span class="text-[10px] text-slate-400">/ ${esc(t.password)}</span>
+                <button class="text-slate-400 hover:text-blue-600" data-action="copy" data-text="${esc(t.id+' / '+t.password)}" title="Nusxalash">${svg('copy',13)}</button></td>
+              <td class="td"><span class="chip chip-blue">${db.students.filter(s=>s.teacherId===t.id).length} o‘quvchi</span></td>
+              <td class="td font-bold text-slate-700 whitespace-nowrap">${money(t.salary)}</td>
+              <td class="td"><div class="flex gap-1"><button class="btn btn-ghost btn-icon btn-sm" data-action="teacher-edit" data-id="${t.id}" title="Tahrirlash">${svg('edit',14)}</button>
+                <button class="btn btn-danger btn-icon btn-sm" data-action="teacher-delete" data-id="${t.id}" title="O‘chirish">${svg('trash',14)}</button></div></td></tr>`).join('')}
+          </tbody></table></div>
+          ${db.teachers.length?'':emptyState('O‘qituvchilar yo‘q','briefcase')}
+        </div>`;
+      },
+
+      groups(){
+        const unassigned=db.students.filter(s=>!s.groupId);
+        return `
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+          <div><h3 class="font-extrabold text-slate-700">Guruhlar</h3><p class="text-[11px] text-slate-400">Har guruhga 5 tadan o‘quvchi va bitta ustoz biriktiring</p></div>
+          <div class="flex gap-2 flex-wrap">
+            <button class="btn btn-ghost" data-action="groups-distribute">${svg('refresh',16)} 5 tadan tarqatish</button>
+            <button class="btn btn-primary" data-action="group-add">${svg('plus',16)} Yangi guruh</button>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          ${statCard('layers','Jami guruhlar',db.groups.length,'Platformada','violet')}
+          ${statCard('users','Guruhlangan',db.students.length-unassigned.length,'O‘quvchilar','blue')}
+          ${statCard('user','Guruchsiz',unassigned.length,'Biriktirilmagan','amber')}
+          ${statCard('briefcase','Ustozlari bor',db.groups.filter(g=>g.teacherId).length,'Guruhlar bo‘yicha','green')}
+        </div>
+        <div class="grid lg:grid-cols-3 gap-5 mb-6">
+          ${db.groups.map(g=>{
+            const sts=g.studentIds.map(id=>db.students.find(s=>s.id===id)).filter(Boolean);
+            return `<div class="card card-hover p-5">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white grid place-items-center shrink-0">${svg('layers',20)}</div>
+                  <div><h4 class="font-extrabold text-slate-800">${esc(g.name)}</h4><div class="text-[10px] text-slate-400">${esc(g.id)}</div></div></div>
+                <span class="chip ${sts.length===5?'chip-green':'chip-amber'}">${sts.length}/5 o‘quvchi</span>
+              </div>
+              <div class="mb-4"><label class="lbl">Guruh ustozi</label>
+                <select class="input" data-action="group-teacher" data-id="${g.id}"><option value="">Ustoz tayinlanmagan</option>
+                  ${db.teachers.map(t=>`<option value="${t.id}" ${selected(g.teacherId,t.id)}>${esc(t.firstName)} ${esc(t.lastName)}</option>`).join('')}</select>
+              </div>
+              <div class="text-[10px] font-extrabold text-slate-500 uppercase mb-2">O‘quvchilar</div>
+              <div class="space-y-1.5 min-h-[76px]">
+                ${sts.map(s=>`<div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50">
+                  <div class="flex items-center gap-2 min-w-0">${avatarHTML(`${s.firstName} ${s.lastName}`,'w-7 h-7 !text-[9px]')}
+                    <span class="text-[11px] font-bold text-slate-700 truncate">${esc(s.firstName)} ${esc(s.lastName)}</span><span class="text-[10px] text-slate-400">${esc(s.id)}</span></div>
+                  <button class="text-slate-400 hover:text-rose-600 shrink-0" data-action="group-remove" data-gid="${g.id}" data-sid="${s.id}" title="Gurudan chiqarish">${svg('x',14)}</button>
+                </div>`).join('')||`<div class="text-[11px] text-slate-400 py-4 text-center">Guruh hozircha bo‘sh</div>`}
+              </div>
+              <div class="flex gap-2 mt-4">
+                <select class="input !py-2 !text-[11px] min-w-0 flex-1" id="addTo_${g.id}"><option value="">O‘quvchi tanlang...</option>
+                  ${db.students.filter(s=>s.groupId!==g.id).map(s=>`<option value="${s.id}">${esc(s.firstName)} ${esc(s.lastName)} · ${esc(s.id)}</option>`).join('')}</select>
+                <button class="btn btn-blue btn-sm" data-action="group-add-student" data-id="${g.id}">Qo‘shish</button>
+              </div>
+              <div class="flex gap-2 mt-4 pt-4 border-t border-slate-100">
+                <button class="btn btn-ghost btn-sm flex-1" data-action="group-edit" data-id="${g.id}">${svg('edit',14)} Tahrirlash</button>
+                <button class="btn btn-danger btn-sm" data-action="group-delete" data-id="${g.id}">${svg('trash',14)}</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+        ${unassigned.length?`<div class="card p-5">
+          <div class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 grid place-items-center">${svg('info',16)}</span>
+            <h4 class="font-extrabold text-sm text-slate-700">Guruhlarga kirmagan o‘quvchilar</h4></div>
+          <div class="flex flex-wrap gap-2">${unassigned.map(s=>`<span class="chip chip-slate">${esc(s.firstName)} ${esc(s.lastName)} · ${esc(s.id)}</span>`).join('')}</div>
+        </div>`:''}`;
+      },
+
+      attendance(){
+        const date=state.adminAttDate;
+        const recs=db.attendance.filter(a=>a.date===date);
+        const count=st=>recs.filter(a=>a.status===st).length;
+        return `
+        <div class="card p-5 mb-6 flex flex-col sm:flex-row gap-4 sm:items-end">
+          <div class="flex-1"><label class="lbl">Sana bo‘yicha qidirish</label><input type="date" id="adminDate" class="input" value="${date}"></div>
+          <button class="btn btn-ghost" data-action="set-admin-today">${svg('refresh',15)} Bugun</button>
+          <button class="btn btn-primary" data-action="att-report">${svg('file',15)} Hisobot</button>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          ${statCard('calendar','Jami qaydlar',recs.length,fmt(date),'blue')}
+          ${statCard('check','Kelganlar',count('present'),'Ishtirok etgan','green')}
+          ${statCard('x','Kelmaganlar',count('absent'),'Dars qoldirgan','rose')}
+          ${statCard('clock','Kechikkanlar',count('late'),'Kechikish','amber')}
+        </div>
+        <div class="card p-5">
+          ${sectionTitle(`${fmt(date)} uchun davomat`,'Barcha o‘quvchilar qaydlari')}
+          ${recs.length?`<div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">O‘quvchi</th><th class="th">O‘qituvchi</th><th class="th">Sana</th><th class="th">Holat</th><th class="th"></th></tr></thead><tbody>
+            ${recs.map(a=>`<tr><td class="td font-semibold text-slate-700">${esc(studentName(a.studentId))}</td><td class="td text-slate-500">${esc(teacherName(a.teacherId))}</td>
+              <td class="td text-slate-500 whitespace-nowrap">${fmt(a.date)}</td><td class="td">${statusChip(a.status)}</td>
+              <td class="td"><button class="btn btn-danger btn-icon btn-sm" data-action="att-delete" data-id="${a.id}">${svg('trash',14)}</button></td></tr>`).join('')}
+          </tbody></table></div>`:emptyState('Bu sana uchun davomat yo‘q','calendar')}
+        </div>`;
+      },
+
+      salary(){
+        return `
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          ${statCard('wallet','Jami to‘langan',money(totalPaid),'Barcha to‘lovlar','green')}
+          ${statCard('briefcase','O‘qituvchilar',db.teachers.length,'Ro‘yxatda','blue')}
+          ${statCard('check','To‘langan',db.teachers.filter(t=>t.salaryPaid).length,'Oylik olgan','violet')}
+          ${statCard('clock','Kutilmoqda',db.teachers.filter(t=>!t.salaryPaid).length,'To‘lov kutiladi','amber')}
+        </div>
+        <div class="card p-5 mb-6">
+          ${sectionTitle('Oylik maoshlari','Miqdorni tahrirlash va to‘lovni belgilash')}
+          <div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">O‘qituvchi</th><th class="th">Oylik miqdori</th><th class="th">Holat</th><th class="th">To‘langan sana</th><th class="th">Amal</th></tr></thead><tbody>
+            ${db.teachers.map(t=>`<tr><td class="td"><div class="flex items-center gap-2">${avatarHTML(`${t.firstName} ${t.lastName}`,'w-8 h-8 !text-[10px]','from-violet-500 to-purple-700')}
+              <div><div class="font-bold text-slate-700">${esc(t.firstName)} ${esc(t.lastName)}</div><div class="text-[10px] text-slate-400">${esc(t.id)}</div></div></div></td>
+              <td class="td font-extrabold text-slate-700 whitespace-nowrap">${money(t.salary)}</td>
+              <td class="td"><span class="chip ${t.salaryPaid?'chip-green':'chip-amber'}">${t.salaryPaid?'To‘langan':'Kutilmoqda'}</span></td>
+              <td class="td text-slate-500 whitespace-nowrap">${t.salaryPaidDate?fmt(t.salaryPaidDate):'—'}</td>
+              <td class="td"><div class="flex gap-1">
+                <button class="btn btn-ghost btn-icon btn-sm" data-action="salary-edit" data-id="${t.id}" title="Miqdorni tahrirlash">${svg('edit',14)}</button>
+                <button class="btn ${t.salaryPaid?'btn-ghost':'btn-primary'} btn-sm" data-action="salary-pay" data-id="${t.id}" ${t.salaryPaid?'disabled':''}>${t.salaryPaid?'To‘landi':'To‘lagan'}</button>
+              </div></td></tr>`).join('')}
+          </tbody></table></div>
+        </div>
+        <div class="card p-5">
+          ${sectionTitle('To‘lovlar tarixi',`Jami ${db.salaryHistory.length} ta to‘lov · ${money(totalPaid)}`)}
+          ${db.salaryHistory.length?`<div class="overflow-x-auto"><table class="w-full"><thead><tr><th class="th">O‘qituvchi</th><th class="th">Miqdor</th><th class="th">Sana</th><th class="th"></th></tr></thead><tbody>
+            ${[...db.salaryHistory].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td class="td font-semibold text-slate-700">${esc(teacherName(x.teacherId))}</td>
+              <td class="td font-bold text-emerald-600">${money(x.amount)}</td><td class="td text-slate-500 whitespace-nowrap">${fmt(x.date)}</td>
+              <td class="td"><button class="btn btn-danger btn-icon btn-sm" data-action="salary-delete" data-id="${x.id}">${svg('trash',14)}</button></td></tr>`).join('')}
+          </tbody></table></div>`:emptyState('To‘lovlar tarixi yo‘q','wallet')}
+        </div>`;
+      },
+
+      info(){
+        const news=db.posts.filter(p=>p.type==='news').slice().reverse();
+        const ann=db.posts.filter(p=>p.type==='announcement').slice().reverse();
+        const postCards=list=>list.map(p=>`<div class="card card-hover p-5">
+          <div class="flex items-start justify-between gap-3"><div><span class="chip ${p.type==='news'?'chip-sky':'chip-amber'}">${p.type==='news'?'Yangilik':'E’lon'}</span>
+            <h4 class="font-extrabold text-sm mt-3">${esc(p.title)}</h4><p class="text-xs text-slate-500 mt-2">${esc(p.text)}</p>
+            <div class="text-[10px] text-slate-400 mt-3">${fmt(p.date)}</div></div>
+            <div class="flex gap-1 shrink-0"><button class="btn btn-ghost btn-icon btn-sm" data-action="post-edit" data-id="${p.id}">${svg('edit',14)}</button>
+            <button class="btn btn-danger btn-icon btn-sm" data-action="post-delete" data-id="${p.id}">${svg('trash',14)}</button></div></div>
+        </div>`).join('')||emptyState('Ma’lumot yo‘q','message');
+        return `
+        <div class="card p-6 mb-6">
+          <div class="flex flex-col md:flex-row gap-5 items-start">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-800 to-blue-700 text-white grid place-items-center shrink-0">${svg('home',26)}</div>
+            <div class="flex-1"><h3 class="font-extrabold text-slate-800 text-lg">${esc(db.info.name)}</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">${esc(db.info.about)}</p>
+              <div class="flex flex-wrap gap-4 mt-4 text-[11px] text-slate-500">
+                <span>${svg('home',13)} ${esc(db.info.address)}</span><span>${svg('message',13)} ${esc(db.info.phone)}</span><span>${svg('info',13)} ${esc(db.info.email)}</span>
+              </div></div>
+            <button class="btn btn-ghost" data-action="about-edit">${svg('edit',15)} Tahrirlash</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4"><div><h3 class="font-extrabold text-slate-700">Yangiliklar</h3><p class="text-[11px] text-slate-400">O‘quvchilar va o‘qituvchilar ko‘radi</p></div>
+          <button class="btn btn-blue btn-sm" data-action="post-add" data-type="news">${svg('plus',15)} Yangilik qo‘shish</button></div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5 mb-8">${postCards(news)}</div>
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4"><div><h3 class="font-extrabold text-slate-700">E’lonlar</h3><p class="text-[11px] text-slate-400">Muhim xabarlar va bildirishnomalar</p></div>
+          <button class="btn btn-primary btn-sm" data-action="post-add" data-type="announcement">${svg('plus',15)} E’lon yaratish</button></div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">${postCards(ann)}</div>`;
+      }
+    };
+  }
+  /* ============================================================
+     8. MODAL VA BILDIRISHNOMALAR
+     ============================================================ */
+  let modalSubmit=null;
+  function openModal({title,subtitle='',body,submitText='Saqlash',closeText='Bekor qilish',onSubmit=null,size='max-w-lg',footer=true}){
+    modalSubmit=onSubmit;
+    $('#modalRoot').innerHTML=`
+      <div class="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-5">
+        <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-action="modal-close"></div>
+        <div class="relative w-full ${size} bg-white rounded-3xl shadow-2xl overflow-hidden animate-modal flex flex-col max-h-[92vh]">
+          <div class="px-6 py-5 border-b border-slate-100 flex items-start justify-between gap-4 bg-gradient-to-r from-slate-900 to-blue-900 text-white shrink-0">
+            <div><h3 class="font-extrabold text-base md:text-lg">${esc(title)}</h3>${subtitle?`<p class="text-[11px] text-blue-200 mt-1">${esc(subtitle)}</p>`:''}</div>
+            <button type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 grid place-items-center shrink-0" data-action="modal-close">${svg('x',18)}</button>
+          </div>
+          <form id="modalForm" class="flex flex-col min-h-0 flex-1">
+            <div class="p-6 overflow-y-auto flex-1">${body}</div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-3 shrink-0">
+              <button type="button" class="btn btn-ghost" data-action="modal-close">${esc(closeText)}</button>
+              ${footer?`<button type="submit" class="btn btn-primary">${svg('save',16)} ${esc(submitText)}</button>`:''}
+            </div>
+          </form>
+        </div>
+      </div>`;
+    const first=$('#modalForm input, #modalForm select, #modalForm textarea');
+    if(first) setTimeout(()=>first.focus(),60);
+  }
+  function closeModal(){ $('#modalRoot').innerHTML=''; modalSubmit=null; }
+  function confirmDialog(title,text,onYes){
+    openModal({title,body:`<div class="flex items-start gap-3"><div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 grid place-items-center shrink-0">${svg('trash',20)}</div><p class="text-sm text-slate-600 leading-relaxed">${esc(text)}</p></div>`,
+      submitText:'Ha, o‘chirish',onSubmit:()=>{ onYes(); return true; }});
+  }
+  function toast(msg,type='success',title=''){
+    const t=({success:'Muvaffaqiyat',error:'Xatolik',info:'Ma’lumot'})[type]||'Ma’lumot';
+    const el=document.createElement('div');
+    el.className=`toast toast-${type}`;
+    el.innerHTML=`<div class="toast-icon">${svg(type==='error'?'x':type==='info'?'info':'check',17)}</div>
+      <div class="min-w-0 flex-1"><div class="font-extrabold text-xs text-slate-800">${esc(title||t)}</div><div class="text-[11px] text-slate-500 mt-0.5">${esc(msg)}</div></div>
+      <button class="text-slate-300 hover:text-slate-600" data-action="toast-close">${svg('x',14)}</button>`;
+    $('#toastRoot').appendChild(el);
+    setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(30px)'; el.style.transition='.3s'; setTimeout(()=>el.remove(),300); },3600);
+  }
+  const field=(label,name,value='',type='text',extra='')=>`<div class="mb-4"><label class="lbl">${esc(label)}</label><input class="input" type="${type}" name="${name}" value="${esc(value)}" ${extra}></div>`;
+  const area=(label,name,value='',rows=3)=>`<div class="mb-4"><label class="lbl">${esc(label)}</label><textarea class="input resize-none" name="${name}" rows="${rows}">${esc(value)}</textarea></div>`;
+  const selField=(label,name,options,current='')=>`<div class="mb-4"><label class="lbl">${esc(label)}</label><select class="input" name="${name}">${options}</select></div>`;
+
+  function genCredentials(kind){
+    const isStu=kind==='student';
+    const list=isStu?db.students:db.teachers;
+    const prefix=isStu?'S':'T';
+    const next=Math.max(0,...list.map(x=>parseInt(String(x.id).replace(/\D/g,''))||0))+1;
+    const id=prefix+String(next).padStart(3,'0');
+    const pw=(isStu?'stud':'teach')+Math.floor(1000+Math.random()*9000);
+    const idEl=$('#genId'), pwEl=$('#genPassword');
+    if(idEl && !idEl.readOnly) idEl.value=id;
+    if(pwEl) pwEl.value=pw;
+    toast(`Yangi ma'lumotlar yaratildi: ${id} / ${pw}`,'success','ID va parol');
+  }
+  function lessonModal(lesson=null){
+    const l=lesson||{};
+    openModal({
+      title:lesson?'Darsni tahrirlash':'Yangi dars qo‘shish',
+      subtitle:'Dars o‘quvchilar kabinetida avtomatik ko‘rinadi',
+      body:field('Dars nomi','title',l.title||'','text','placeholder="Masalan: Kvadrat tenglamalar"')+
+        selField('Fan', 'subject', SUBJECTS.map(s=>`<option value="${s}" ${selected(l.subject,s)}>${s}</option>`).join(''),l.subject)+
+        area('Dars haqida ma’lumot','description',l.description||'',3)+
+        field('Dars materiallari (• bilan ajrating)','materials',l.materials||'','text','placeholder="Darslik · Video · Slaydlar"')+
+        area('Topshiriq','assignment',l.assignment||'',2),
+      onSubmit(v){
+        if(!v.title.trim()){ toast('Dars nomini kiriting','error'); return false; }
+        if(lesson){ Object.assign(lesson,{title:v.title.trim(),subject:v.subject,description:v.description,materials:v.materials,assignment:v.assignment}); }
+        else db.lessons.push({id:uid('L'),teacherId:state.user.id,title:v.title.trim(),subject:v.subject,description:v.description,materials:v.materials,assignment:v.assignment,date:today()});
+        saveDB(); renderPage(); toast(lesson?'Dars yangilandi':'Dars qo‘shildi','success');
+      }
+    });
+  }
+  function studentModal(student=null){
+    const s=student||{};
+    const edit=!!student;
+    openModal({
+      title:edit?'O‘quvchini tahrirlash':'Yangi o‘quvchi qo‘shish',
+      subtitle:'ID va parol avtomatik yaratiladi yoki o‘zingiz kiriting',
+      body:`<div class="grid grid-cols-2 gap-3">${field('Ism','firstName',s.firstName||'')}${field('Familiya','lastName',s.lastName||'')}</div>
+        ${field('Telefon','phone',s.phone||'')}
+        <div class="grid grid-cols-2 gap-3">
+          ${field('O‘quvchi ID','genId',s.id||'', 'text', edit?'readonly class="input bg-slate-100"':'id="genId"')}
+          ${field('Parol','genPassword',s.password||'','text','id="genPassword"')}
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm w-full mb-4" data-action="gen-credentials" data-kind="student">${svg('refresh',15)} ID va parol yaratish</button>
+        ${selField('Guruh','groupId',`<option value="">Guruhsiz</option>`+db.groups.map(g=>`<option value="${g.id}" ${selected(s.groupId,g.id)}>${esc(g.name)}${g.teacherId?' · '+esc(teacherName(g.teacherId)):''}</option>`).join(''))}
+        ${selField('Biriktiriladigan o‘qituvchi (guruhsiz bo‘lsa)','teacherId',`<option value="">Tanlang...</option>`+db.teachers.map(t=>`<option value="${t.id}" ${selected(s.teacherId,t.id)}>${esc(t.firstName)} ${esc(t.lastName)}</option>`).join(''))}`,
+      onSubmit(v){
+        if(!v.firstName.trim()||!v.lastName.trim()){ toast('Ism va familiya kiriting','error'); return false; }
+        if(!v.genId.trim()||!v.genPassword.trim()){ toast('ID va parol kiriting','error'); return false; }
+        if(!edit && db.students.some(x=>x.id.toLowerCase()===v.genId.trim().toLowerCase())){ toast('Bu ID band','error'); return false; }
+        const data={firstName:v.firstName.trim(),lastName:v.lastName.trim(),phone:v.phone,teacherId:v.teacherId,password:v.genPassword.trim()};
+        let target;
+        if(edit){ Object.assign(student,data); target=student; }
+        else { target={id:v.genId.trim(),...data}; db.students.push(target); }
+        setStudentGroup(target,v.groupId);
+        if(!v.groupId) target.teacherId=v.teacherId;
+        saveDB(); renderPage(); toast(edit?'O‘quvchi yangilandi':'O‘quvchi qo‘shildi','success');
+      }
+    });
+  }
+  function teacherModal(teacher=null){
+    const t=teacher||{}, edit=!!teacher;
+    openModal({
+      title:edit?'O‘qituvchini tahrirlash':'Yangi o‘qituvchi qo‘shish',
+      subtitle:'Oylik keyingi bo‘limda belgilanadi',
+      body:`<div class="grid grid-cols-2 gap-3">${field('Ism','firstName',t.firstName||'')}${field('Familiya','lastName',t.lastName||'')}</div>
+        ${field('Telefon','phone',t.phone||'')}
+        <div class="grid grid-cols-2 gap-3">
+          ${field('O‘qituvchi ID','genId',t.id||'','text',edit?'readonly class="input bg-slate-100"':'id="genId"')}
+          ${field('Parol','genPassword',t.password||'','text','id="genPassword"')}
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm w-full mb-4" data-action="gen-credentials" data-kind="teacher">${svg('refresh',15)} ID va parol yaratish</button>
+        ${field('Oylik maoshi (so‘m)','salary',t.salary||5000000,'number','min="0" step="100000"')}`,
+      onSubmit(v){
+        if(!v.firstName.trim()||!v.lastName.trim()){ toast('Ism va familiya kiriting','error'); return false; }
+        if(!v.genId.trim()||!v.genPassword.trim()){ toast('ID va parol kiriting','error'); return false; }
+        if(!edit && db.teachers.some(x=>x.id.toLowerCase()===v.genId.trim().toLowerCase())){ toast('Bu ID band','error'); return false; }
+        const data={firstName:v.firstName.trim(),lastName:v.lastName.trim(),phone:v.phone,password:v.genPassword.trim(),salary:Number(v.salary)||0};
+        if(edit) Object.assign(teacher,data); else db.teachers.push({id:v.genId.trim(),...data,salaryPaid:false,salaryPaidDate:null});
+        saveDB(); renderPage(); toast(edit?'O‘qituvchi yangilandi':'O‘qituvchi qo‘shildi','success');
+      }
+    });
+  }
+  function postModal(post=null,type=null){
+    const p=post||{}, t=post?p.type:(type||'news');
+    openModal({
+      title:post?(t==='news'?'Yangilikni tahrirlash':'E’lonni tahrirlash'):(t==='news'?'Yangi yangilik':'Yangi e’lon'),
+      body:`<input type="hidden" name="type" value="${t}">${field('Sarlavha','title',p.title||'')}${area('Matn','text',p.text||'',5)}`,
+      onSubmit(v){
+        if(!v.title.trim()||!v.text.trim()){ toast('Sarlavha va matn kiriting','error'); return false; }
+        if(post) Object.assign(post,{title:v.title.trim(),text:v.text.trim()});
+        else db.posts.push({id:uid('P'),type:v.type,title:v.title.trim(),text:v.text.trim(),date:today()});
+        saveDB(); renderPage(); toast(post?'Ma’lumot yangilandi':'Ma’lumot joylandi','success');
+      }
+    });
+  }
+  function openLessonDetail(id){
+    const l=db.lessons.find(x=>x.id===id); if(!l) return;
+    const subs=db.submissions.filter(x=>x.lessonId===id);
+    const done=state.role==='student'&&subs.some(x=>x.studentId===state.user.id);
+    openModal({title:l.title,subtitle:`${l.subject} · ${teacherName(l.teacherId)} · ${fmt(l.date)}`,size:'max-w-xl',footer:false,closeText:'Yopish',
+      body:`<div class="space-y-4">
+        <div><div class="text-[10px] font-extrabold text-slate-400 uppercase mb-1">Dars haqida</div><p class="text-sm text-slate-600 leading-relaxed">${esc(l.description)}</p></div>
+        <div class="p-4 rounded-xl bg-slate-50"><div class="text-[10px] font-extrabold text-slate-500 uppercase mb-2">Materiallar</div>
+          <div class="flex flex-wrap gap-2">${String(l.materials||'').split('·').map(m=>`<span class="chip chip-slate">${svg('file',12)} ${esc(m.trim())}</span>`).join('')}</div></div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-100"><div class="text-[10px] font-extrabold text-amber-700 uppercase mb-1">Topshiriq</div><p class="text-sm text-amber-900">${esc(l.assignment||'Topshiriq berilmagan')}</p></div>
+        ${state.role==='student'?`<div class="flex items-center gap-2 chip ${done?'chip-green':'chip-slate'}">${svg(done?'check':'clock',14)} ${done?'Topshirgansiz':'Hali topshirmagansiz'}</div>`:`<div class="text-xs text-slate-500">Topshirgan o‘quvchilar: <b>${subs.length}</b></div>`}
+      </div>`});
+  }
+  function openStudentInfo(id){
+    const s=db.students.find(x=>x.id===id); if(!s) return;
+    const g=db.grades.filter(x=>x.studentId===id), a=db.attendance.filter(x=>x.studentId===id);
+    openModal({title:`${s.firstName} ${s.lastName}`,subtitle:`ID: ${s.id} · ${esc(s.phone||'Telefon yo‘q')}`,size:'max-w-xl',footer:false,closeText:'Yopish',
+      body:`<div class="grid grid-cols-3 gap-3 mb-5">
+        <div class="rounded-xl bg-slate-50 p-3 text-center"><div class="text-lg font-extrabold text-slate-800">${avgOf(g)||'—'}</div><div class="text-[10px] text-slate-400">O‘rtacha baho</div></div>
+        <div class="rounded-xl bg-slate-50 p-3 text-center"><div class="text-lg font-extrabold text-slate-800">${a.filter(x=>x.status==='present').length}</div><div class="text-[10px] text-slate-400">Kelgan kun</div></div>
+        <div class="rounded-xl bg-slate-50 p-3 text-center"><div class="text-lg font-extrabold text-slate-800">${g.length}</div><div class="text-[10px] text-slate-400">Jami baho</div></div></div>
+        <h4 class="font-extrabold text-xs text-slate-600 uppercase mb-2">Fanlar bo‘yicha baholar</h4>
+        <div class="space-y-2">${Object.entries(g.reduce((o,x)=>{(o[x.subject]=o[x.subject]||[]).push(x);return o;},{})).map(([sub,gs])=>`
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50"><span class="text-xs font-bold text-slate-700">${esc(sub)}</span><div class="flex gap-1">${gs.map(x=>gradeChip(x.value)).join('')}</div></div>`).join('')||emptyState('Baho yo‘q','star')}</div>`});
+  }
+  function openAttReport(){
+    const date=state.adminAttDate, recs=db.attendance.filter(a=>a.date===date);
+    const c=st=>recs.filter(a=>a.status===st).length;
+    openModal({title:'Davomat hisoboti',subtitle:fmt(date),size:'max-w-xl',footer:false,closeText:'Yopish',
+      body:`<div class="grid grid-cols-4 gap-3 mb-5">
+        <div class="rounded-xl bg-blue-50 p-3 text-center"><div class="text-lg font-extrabold text-blue-700">${recs.length}</div><div class="text-[10px] text-slate-500">Jami</div></div>
+        <div class="rounded-xl bg-emerald-50 p-3 text-center"><div class="text-lg font-extrabold text-emerald-700">${c('present')}</div><div class="text-[10px] text-slate-500">Keldi</div></div>
+        <div class="rounded-xl bg-rose-50 p-3 text-center"><div class="text-lg font-extrabold text-rose-700">${c('absent')}</div><div class="text-[10px] text-slate-500">Kelmadi</div></div>
+        <div class="rounded-xl bg-amber-50 p-3 text-center"><div class="text-lg font-extrabold text-amber-700">${c('late')}</div><div class="text-[10px] text-slate-500">Kechikdi</div></div></div>
+        <div class="max-h-72 overflow-y-auto space-y-1.5">${recs.map(a=>`<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50"><span class="text-xs font-bold text-slate-700">${esc(studentName(a.studentId))}</span>${statusChip(a.status)}</div>`).join('')||emptyState('Bu kunda qayd yo‘q','calendar')}</div>`});
+  }
+
+  /* ============================================================
+     9. HODISALAR (event delegation)
+     ============================================================ */
+  document.addEventListener('click', e=>{
+    const el=e.target.closest('[data-action]');
+    if(!el) return;
+    const a=el.dataset.action, id=el.dataset.id;
+    switch(a){
+      case 'login-role': setLoginRole(el.dataset.role); break;
+      case 'login': login(); break;
+      case 'toggle-pw': {
+        const inp=$('#'+el.dataset.target);
+        if(inp) inp.type=inp.type==='password'?'text':'password';
+        break;
+      }
+      case 'open-sidebar': openSidebar(); break;
+      case 'close-sidebar': closeSidebar(); break;
+      case 'logout': logout(); break;
+      case 'nav':
+        if(el.dataset.student) state.gradeForm.studentId=el.dataset.student;
+        navigate(el.dataset.page);
+        break;
+      case 'modal-close': closeModal(); break;
+      case 'toast-close': el.closest('.toast')?.remove(); break;
+      case 'filter-subject': state.filterSubject=el.dataset.subject; renderPage(); break;
+      case 'open-lesson': openLessonDetail(id); break;
+      case 'submit-assignment': {
+        if(db.submissions.some(x=>x.lessonId===id&&x.studentId===state.user.id)) return;
+        db.submissions.push({id:uid('SB'),lessonId:id,studentId:state.user.id,date:today()});
+        saveDB(); renderPage(); toast('Topshiriq muvaffaqiyatli topshirildi','success');
+        break;
+      }
+      case 'student-info': openStudentInfo(id); break;
+      case 'att-set': {
+        const date=$('#teacherDate')?.value||today();
+        const st=el.dataset.status;
+        const rec=db.attendance.find(x=>x.studentId===id&&x.date===date);
+        if(rec) rec.status=st; else db.attendance.push({id:uid('A'),studentId:id,teacherId:state.user.id,date,status:st});
+        saveDB(); renderPage(); toast(`${studentName(id)}: ${ATT[st].label}`,'success','Davomat saqlandi');
+        break;
+      }
+      case 'att-delete':
+        confirmDialog('Davomatni o‘chirish?','Bu qayd butunlay o‘chiriladi va barcha hisobotlardan yo‘qoladi.',()=>{
+          db.attendance=db.attendance.filter(x=>x.id!==id); saveDB(); renderPage(); toast('Qayd o‘chirildi','info');
+        });
+        break;
+      case 'set-today': state.teacherAttDate=today(); renderPage(); break;
+      case 'set-admin-today': state.adminAttDate=today(); renderPage(); break;
+      case 'att-report': openAttReport(); break;
+      case 'grade-pick': {
+        state.gradeForm.value=Number(el.dataset.value);
+        $$('.grad-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.value)===state.gradeForm.value));
+        break;
+      }
+      case 'grade-save': {
+        const sid=$('#gradeStudent').value, lv=$('#gradeLesson').value;
+        if(!sid){ toast('O‘quvchini tanlang','error'); return; }
+        if(!lv){ toast('Fan yoki darsni tanlang','error'); return; }
+        let lessonId='', subject='';
+        if(lv.startsWith('subject:')) subject=lv.slice(8);
+        else { const l=db.lessons.find(x=>x.id===lv); if(l){lessonId=l.id;subject=l.subject;} }
+        const existing=db.grades.find(g=>g.id===state.gradeForm.editId) ||
+          db.grades.find(g=>g.studentId===sid&&g.teacherId===state.user.id&&
+            (lessonId?g.lessonId===lessonId:(!g.lessonId&&g.subject===subject)));
+        const data={studentId:sid,teacherId:state.user.id,lessonId,subject,value:state.gradeForm.value,date:today()};
+        if(existing) Object.assign(existing,data); else db.grades.push({id:uid('G'),...data});
+        state.gradeForm={studentId:sid,lessonId,value:5,editId:null};
+        saveDB(); renderPage(); toast(existing?'Baho yangilandi':'Baho saqlandi','success');
+        break;
+      }
+      case 'grade-edit': {
+        const g=db.grades.find(x=>x.id===id); if(!g) return;
+        state.gradeForm={studentId:g.studentId,lessonId:g.lessonId||('subject:'+g.subject),value:Number(g.value),editId:g.id};
+        renderPage(); window.scrollTo({top:0,behavior:'smooth'});
+        break;
+      }
+      case 'grade-cancel': state.gradeForm={studentId:'',lessonId:'',value:5,editId:null}; renderPage(); break;
+      case 'grade-delete':
+        confirmDialog('Bahoni o‘chirish?','Bu baho o‘quvchi kabinetidan ham yo‘qoladi.',()=>{
+          db.grades=db.grades.filter(x=>x.id!==id); saveDB(); renderPage(); toast('Baho o‘chirildi','info');
+        });
+        break;
+      case 'lesson-add': lessonModal(); break;
+      case 'lesson-edit': lessonModal(db.lessons.find(x=>x.id===id)); break;
+      case 'lesson-delete':
+        confirmDialog('Darsni o‘chirish?','Dars va unga tegishli topshiriqlar o‘chiriladi.',()=>{
+          db.lessons=db.lessons.filter(x=>x.id!==id);
+          db.submissions=db.submissions.filter(x=>x.lessonId!==id);
+          saveDB(); renderPage(); toast('Dars o‘chirildi','info');
+        });
+        break;
+      case 'student-add': studentModal(); break;
+      case 'student-edit': studentModal(db.students.find(x=>x.id===id)); break;
+      case 'student-delete':
+        confirmDialog('O‘quvchini o‘chirish?','Uning baholari, davomati va topshiriqlari ham o‘chiriladi.',()=>{
+          db.students=db.students.filter(x=>x.id!==id);
+          db.grades=db.grades.filter(x=>x.studentId!==id);
+          db.attendance=db.attendance.filter(x=>x.studentId!==id);
+          db.submissions=db.submissions.filter(x=>x.studentId!==id);
+          db.groups.forEach(g=>{ g.studentIds=g.studentIds.filter(sid=>sid!==id); });
+          saveDB(); renderPage(); toast('O‘quvchi o‘chirildi','info');
+        });
+        break;
+      case 'teacher-add': teacherModal(); break;
+      case 'teacher-edit': teacherModal(db.teachers.find(x=>x.id===id)); break;
+      case 'teacher-delete':
+        confirmDialog('O‘qituvchini o‘chirish?','Uning darslari va baholari o‘chiriladi, o‘quvchilar biriktirilmagan holga keladi.',()=>{
+          const lids=db.lessons.filter(l=>l.teacherId===id).map(l=>l.id);
+          db.teachers=db.teachers.filter(x=>x.id!==id);
+          db.lessons=db.lessons.filter(l=>l.teacherId!==id);
+          db.grades=db.grades.filter(g=>g.teacherId!==id);
+          db.attendance=db.attendance.filter(x=>x.teacherId!==id);
+          db.submissions=db.submissions.filter(x=>!lids.includes(x.lessonId));
+          db.students.forEach(s=>{ if(s.teacherId===id) s.teacherId=''; });
+          db.groups.forEach(g=>{ if(g.teacherId===id) g.teacherId=''; });
+          saveDB(); renderPage(); toast('O‘qituvchi o‘chirildi','info');
+        });
+        break;
+      case 'groups-distribute':
+        confirmDialog('Guruhlarni qayta tarqatish?','Barcha o‘quvchilar 3 ta guruhga 5 tadan qayta taqsimlanadi va ustozlar biriktiriladi.',()=>{
+          distributeStudents(); saveDB(); renderPage(); toast('O‘quvchilar 3 guruhga 5 tadan tarqatildi','success','Guruhlar yangilandi');
+        });
+        break;
+      case 'group-add':
+        openModal({title:'Yangi guruh qo‘shish',subtitle:'Nom va ustozni kiriting',
+          body:field('Guruh nomi','name','','text','placeholder="4-guruh"')+
+               selField('Guruh ustozi','teacherId',`<option value="">Keyinroq tayinlash</option>`+db.teachers.map(t=>`<option value="${t.id}">${esc(t.firstName)} ${esc(t.lastName)}</option>`).join('')),
+          onSubmit:v=>{
+            if(!v.name.trim()){ toast('Guruh nomini kiriting','error'); return false; }
+            db.groups.push({id:uid('G'),name:v.name.trim(),teacherId:v.teacherId,studentIds:[]});
+            saveDB(); renderPage(); toast('Guruh qo‘shildi','success');
+          }});
+        break;
+      case 'group-edit': {
+        const g=db.groups.find(x=>x.id===id); if(!g) break;
+        openModal({title:'Guruhni tahrirlash',subtitle:g.id,
+          body:field('Guruh nomi','name',g.name)+
+               selField('Guruh ustozi','teacherId',`<option value="">Ustoz tayinlanmagan</option>`+db.teachers.map(t=>`<option value="${t.id}" ${selected(g.teacherId,t.id)}>${esc(t.firstName)} ${esc(t.lastName)}</option>`).join('')),
+          onSubmit:v=>{
+            if(!v.name.trim()){ toast('Guruh nomini kiriting','error'); return false; }
+            g.name=v.name.trim(); g.teacherId=v.teacherId; syncGroupTeacher(g.id);
+            saveDB(); renderPage(); toast('Guruh yangilandi','success');
+          }});
+        break;
+      }
+      case 'group-delete':
+        confirmDialog('Guruhni o‘chirish?','Guruh o‘chiriladi, o‘quvchilar guruchsiz holga keladi.',()=>{
+          const g=db.groups.find(x=>x.id===id); if(!g) return;
+          g.studentIds.forEach(sid=>{ const s=db.students.find(x=>x.id===sid); if(s){ s.groupId=''; s.teacherId=''; } });
+          db.groups=db.groups.filter(x=>x.id!==id);
+          saveDB(); renderPage(); toast('Guruh o‘chirildi','info');
+        });
+        break;
+      case 'group-remove': {
+        const s=db.students.find(x=>x.id===el.dataset.sid);
+        if(s){ setStudentGroup(s,''); saveDB(); renderPage(); toast(`${s.firstName} gurudan chiqarildi`,'info'); }
+        break;
+      }
+      case 'group-add-student': {
+        const sid=$('#addTo_'+id)?.value;
+        const s=db.students.find(x=>x.id===sid);
+        if(!s){ toast('O‘quvchi tanlang','error'); break; }
+        setStudentGroup(s,id); saveDB(); renderPage(); toast(`${s.firstName} guruhga qo‘shildi`,'success');
+        break;
+      }
+      case 'gen-credentials': genCredentials(el.dataset.kind); break;
+      case 'salary-edit': {
+        const t=db.teachers.find(x=>x.id===id); if(!t) return;
+        openModal({title:'Oylik miqdorini tahrirlash',subtitle:`${t.firstName} ${t.lastName}`,
+          body:field('Oylik miqdori (so‘m)','salary',t.salary,'number','min="0" step="100000"'),
+          onSubmit:v=>{ t.salary=Number(v.salary)||0; saveDB(); renderPage(); toast('Oylik miqdori yangilandi','success'); }});
+        break;
+      }
+      case 'salary-pay': {
+        const t=db.teachers.find(x=>x.id===id); if(!t||t.salaryPaid) return;
+        db.salaryHistory.push({id:uid('SH'),teacherId:id,amount:t.salary,date:today()});
+        t.salaryPaid=true; t.salaryPaidDate=today();
+        saveDB(); renderPage(); toast(`${t.firstName} ${t.lastName}: ${money(t.salary)} to‘landi`,'success','To‘lov amalga oshirildi');
+        break;
+      }
+      case 'salary-delete':
+        confirmDialog('To‘lovni o‘chirish?','To‘lov tarixidan o‘chiriladi va oylik holati qayta hisoblanadi.',()=>{
+          const rec=db.salaryHistory.find(x=>x.id===id);
+          db.salaryHistory=db.salaryHistory.filter(x=>x.id!==id);
+          if(rec){
+            const rest=db.salaryHistory.filter(x=>x.teacherId===rec.teacherId).sort((a,b)=>b.date.localeCompare(a.date));
+            const t=db.teachers.find(x=>x.id===rec.teacherId);
+            if(t){ t.salaryPaid=rest.length>0; t.salaryPaidDate=rest.length?rest[0].date:null; }
+          }
+          saveDB(); renderPage(); toast('To‘lov o‘chirildi','info');
+        });
+        break;
+      case 'about-edit':
+        openModal({title:'Markaz ma’lumotlarini tahrirlash',size:'max-w-xl',
+          body:field('Markaz nomi','name',db.info.name)+area('Haqida','about',db.info.about,4)+
+               field('Manzil','address',db.info.address)+field('Telefon','phone',db.info.phone)+field('Email','email',db.info.email),
+          onSubmit:v=>{ Object.assign(db.info,{name:v.name,about:v.about,address:v.address,phone:v.phone,email:v.email}); saveDB(); renderPage(); toast('Ma’lumotlar yangilandi','success'); }});
+        break;
+      case 'post-add': postModal(null,el.dataset.type); break;
+      case 'post-edit': postModal(db.posts.find(x=>x.id===id)); break;
+      case 'post-delete':
+        confirmDialog('Ma’lumotni o‘chirish?','Bu xabar barcha kabinetlardan yo‘qoladi.',()=>{
+          db.posts=db.posts.filter(x=>x.id!==id); saveDB(); renderPage(); toast('Ma’lumot o‘chirildi','info');
+        });
+        break;
+      case 'reset-db':
+        confirmDialog('Demoni tiklash?','Barcha o‘zgartirishlar yo‘qoladi va dastlabki 15 o‘quvchi, 3 o‘qituvchi holatiga qaytadi.',()=>{
+          resetDB(); closeModal(); navigate('home'); toast('Demo ma’lumotlar tiklandi','success');
+        });
+        break;
+      case 'copy': {
+        const text=el.dataset.text||'';
+        if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>toast('Nusxalandi: '+text,'success')).catch(()=>toast(text,'info'));
+        else toast(text,'info');
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('submit', e=>{
+    if(e.target.id!=='modalForm') return;
+    e.preventDefault();
+    if(!modalSubmit){ closeModal(); return; }
+    const v=Object.fromEntries(new FormData(e.target).entries());
+    const ok=modalSubmit(v);
+    if(ok!==false) closeModal();
+  });
+
+  document.addEventListener('change', e=>{
+    const el=e.target;
+    if(el.id==='teacherDate'){ state.teacherAttDate=el.value||today(); renderPage(); }
+    if(el.id==='adminDate'){ state.adminAttDate=el.value||today(); renderPage(); }
+    if(el.dataset.action==='assign-teacher'){
+      const s=db.students.find(x=>x.id===el.dataset.id);
+      if(s){ s.teacherId=el.value; saveDB(); toast(`${s.firstName} yangi o‘qituvchiga biriktirildi`,'success'); }
+    }
+    if(el.dataset.action==='group-teacher'){
+      const g=db.groups.find(x=>x.id===el.dataset.id);
+      if(g){ g.teacherId=el.value; syncGroupTeacher(g.id); saveDB(); renderPage(); toast(`${g.name} ustozi tayinlandi`,'success'); }
+    }
+  });
+
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape'){ closeModal(); closeSidebar(); }
+    if(e.key==='Enter' && !state.role && document.activeElement && document.activeElement.closest('#loginView')) login();
+  });
+
+  /* ============================================================
+     10. ISHGA TUSHIRISH (yulduzlar + login)
+     ============================================================ */
+  (function buildStarfield(){
+    const box=$('#starfield'); if(!box) return;
+    let html='';
+    for(let i=0;i<110;i++){
+      const size=(Math.random()*2.6+0.7).toFixed(2);
+      const dur=(Math.random()*20+11).toFixed(1);
+      const delay=(-Math.random()*30).toFixed(1);
+      const left=(Math.random()*100).toFixed(2);
+      const top=(-Math.random()*14).toFixed(2);
+      html+=`<i class="star" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;--dur:${dur}s;--delay:${delay}s"></i>`;
+    }
+    html+=`<i class="shooting-star" style="left:8%;top:12%;animation-delay:2s"></i>`;
+    html+=`<i class="shooting-star" style="left:46%;top:42%;animation-delay:9s"></i>`;
+    html+=`<i class="shooting-star" style="left:70%;top:6%;animation-delay:14s"></i>`;
+    box.innerHTML=html;
+  })();
+  (function buildLoginStars(){
+    const box=$('#loginStars'); if(!box) return;
+    let html='';
+    for(let i=0;i<85;i++){
+      const size=(Math.random()*2.8+0.9).toFixed(2);
+      const dur=(Math.random()*3.2+1.6).toFixed(1);
+      const delay=(-Math.random()*5).toFixed(1);
+      html+=`<i class="login-star" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${size}px;height:${size}px;--lt:${dur}s;--ld:${delay}s"></i>`;
+    }
+    box.innerHTML=html;
+  })();
+  setLoginRole('student');
+
+  </script>
+</body>
+</html>
